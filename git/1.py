@@ -28,69 +28,128 @@ def run_git_command(cmd):
 
 def ensure_git_repo():
     """确保 git 仓库 & remote 正确"""
+    print("\n检查 Git 仓库状态...")
+    print("-" * 50)
+    
     if not os.path.exists(".git"):
         print("初始化 Git 仓库...")
-        run_git_command("git init")
+        code, out, err = run_git_command("git init")
+        if code == 0:
+            print("[成功] 仓库初始化成功")
+        else:
+            print("[失败] 仓库初始化失败：")
+            print(err)
 
     # 检查 remote
     code, out, err = run_git_command("git remote -v")
+    print("当前远程仓库配置:")
+    print(out if out else "无远程仓库配置")
 
     if GIT_REPO_URL not in out:
-        print("绑定远程仓库...")
-        run_git_command("git remote remove origin")
-        run_git_command(f"git remote add origin {GIT_REPO_URL}")
+        print("\n绑定远程仓库...")
+        code1, out1, err1 = run_git_command("git remote remove origin")
+        code2, out2, err2 = run_git_command(f"git remote add origin {GIT_REPO_URL}")
+        if code2 == 0:
+            print("[成功] 远程仓库绑定成功")
+        else:
+            print("[失败] 远程仓库绑定失败：")
+            print(err2)
 
-    print("仓库已就绪")
+    print("[成功] 仓库已就绪")
 
 
 def status():
     print("\n当前状态")
     print("=" * 50)
     code, out, err = run_git_command("git status --short")
-    print(out if out else "工作区干净")
+    if code == 0:
+        print(out if out else "工作区干净")
+        # 显示更多状态信息
+        code2, out2, err2 = run_git_command("git branch")
+        print("\n当前分支:")
+        print(out2)
+    else:
+        print("[失败] 获取状态失败：")
+        print(err)
 
 
 def push():
     print("\nPush 中...")
+    print("-" * 50)
 
-    run_git_command("git add .")
-    run_git_command('git commit -m "auto sync"')
-
-    code, out, err = run_git_command(f"git push -f origin {GIT_BRANCH}")
-
-    if code == 0:
-        print("Push 成功")
+    print("1. 添加所有文件...")
+    code1, out1, err1 = run_git_command("git add .")
+    if code1 == 0:
+        print("[成功] 文件添加成功")
     else:
-        print("Push 失败：")
-        print(err)
+        print("[失败] 文件添加失败：")
+        print(err1)
+
+    print("\n2. 提交更改...")
+    code2, out2, err2 = run_git_command('git commit -m "auto sync"')
+    if code2 == 0:
+        print("[成功] 提交成功")
+        print(out2)
+    else:
+        print("[信息] 提交信息：")
+        print(err2 if err2 else "无更改需要提交")
+
+    print("\n3. 推送代码...")
+    code3, out3, err3 = run_git_command(f"git push -f origin {GIT_BRANCH}")
+
+    if code3 == 0:
+        print("[成功] Push 成功")
+        print(out3)
+    else:
+        print("[失败] Push 失败：")
+        print(err3)
 
 
 def pull():
     print("\nPull 中...")
+    print("-" * 50)
 
     code, out, err = run_git_command(f"git pull --rebase origin {GIT_BRANCH}")
 
     if code == 0:
-        print("Pull 成功")
+        print("[成功] Pull 成功")
+        print(out)
     else:
-        print("Pull 失败：")
+        print("[失败] Pull 失败：")
         print(err)
 
 
 def reset_remote():
     """强制覆盖远程（清空+重置）"""
     print("\n强制同步（覆盖远程）")
+    print("-" * 50)
 
-    run_git_command("git add .")
-    run_git_command('git commit -m "reset sync"')
-
-    code, out, err = run_git_command(f"git push -f origin {GIT_BRANCH}")
-
-    if code == 0:
-        print("远程已强制覆盖完成")
+    print("1. 添加所有文件...")
+    code1, out1, err1 = run_git_command("git add .")
+    if code1 == 0:
+        print("[成功] 文件添加成功")
     else:
-        print("失败：")
-        print(err)
+        print("[失败] 文件添加失败：")
+        print(err1)
+
+    print("\n2. 提交更改...")
+    code2, out2, err2 = run_git_command('git commit -m "reset sync"')
+    if code2 == 0:
+        print("[成功] 提交成功")
+        print(out2)
+    else:
+        print("[信息] 提交信息：")
+        print(err2 if err2 else "无更改需要提交")
+
+    print("\n3. 强制推送...")
+    code3, out3, err3 = run_git_command(f"git push -f origin {GIT_BRANCH}")
+
+    if code3 == 0:
+        print("[成功] 远程已强制覆盖完成")
+        print(out3)
+    else:
+        print("[失败] 失败：")
+        print(err3)
 
 
 def menu():
