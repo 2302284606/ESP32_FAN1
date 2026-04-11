@@ -1,0 +1,2 @@
+<input placeholder="跟进内容" bindinput="input"/>
+<button bindtap="submit">提交</button>

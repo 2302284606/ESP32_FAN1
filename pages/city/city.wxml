@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">选择城市</view>
+    <view class="empty"></view>
+  </view>
+  
+  <view class="search-bar">
+    <input placeholder="搜索城市" bindinput="searchInput" />
+  </view>
+  
+  <view class="province-section">
+    <view class="province-title">广东省</view>
+    <view class="city-list">
+      <view class="city-item" wx:for="{{cities}}" wx:key="item" bindtap="selectCity" data-city="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>

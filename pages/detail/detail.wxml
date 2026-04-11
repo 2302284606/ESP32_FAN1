@@ -1,0 +1,65 @@
+<scroll-view class="container" scroll-y="true">
+  <!-- 图片轮播 -->
+  <swiper autoplay indicator-dots>
+    <swiper-item wx:for="{{house.images}}" wx:key="index">
+      <image src="{{item}}" style="width:100%;height:400rpx" mode="aspectFill"/>
+    </swiper-item>
+  </swiper>
+
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <view class="price">{{house.price}}</view>
+    <view class="title">{{house.title}}</view>
+    <view class="basic-info">
+      <view class="info-item">{{house.area}}</view>
+      <view class="info-item">{{house.layout}}</view>
+      <view class="info-item">{{house.floor}}</view>
+      <view class="info-item">{{house.direction}}</view>
+      <view class="info-item">{{house.decoration}}</view>
+      <view class="info-item">{{house.type}}</view>
+    </view>
+  </view>
+
+  <!-- 房源描述 -->
+  <view class="desc-section">
+    <view class="section-title">房源描述</view>
+    <view class="desc-content">{{house.desc}}</view>
+  </view>
+
+  <!-- 小区信息 -->
+  <view class="community-section">
+    <view class="section-title">小区信息</view>
+    <view class="community-info">
+      <view class="info-row">
+        <view class="info-label">小区名称</view>
+        <view class="info-value">{{house.community}}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">地址</view>
+        <view class="info-value">{{house.address}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 中介信息 -->
+  <view class="agent-section">
+    <view class="section-title">经纪人信息</view>
+    <view class="agent-info">
+      <image src="{{house.agent.avatar}}" class="agent-avatar"/>
+      <view class="agent-details">
+        <view class="agent-name">{{house.agent.name}}</view>
+        <view class="agent-phone">{{house.agent.phone}}</view>
+      </view>
+      <view class="agent-buttons">
+        <button class="call-btn" bindtap="callAgent">电话咨询</button>
+        <button class="edit-btn" bindtap="editHouse">编辑房源</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="bottom-btn" bindtap="callAgent">电话咨询</button>
+    <button class="bottom-btn primary" bindtap="editHouse">编辑房源</button>
+  </view>
+</scroll-view>

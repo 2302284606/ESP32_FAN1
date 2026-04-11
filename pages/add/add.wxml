@@ -1,0 +1,6 @@
+<input placeholder="标题" data-key="title" bindinput="input"/>
+<input placeholder="价格" data-key="price" bindinput="input"/>
+<input placeholder="描述" data-key="desc" bindinput="input"/>
+
+<button bindtap="chooseImg">选图片</button>
+<button bindtap="submit">发布</button>

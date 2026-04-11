@@ -1,0 +1,173 @@
+.container {
+  height: 100vh;
+  background-color: #ffffff;
+}
+
+/* 顶部大图容器 */
+.header-section {
+  position: relative;
+  width: 100%;
+  height: 600rpx; /* 根据需要调整高度 */
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.8); /* 稍微调暗背景让文字更清晰 */
+}
+
+/* 导航栏 */
+.nav-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  color: white;
+  z-index: 10;
+}
+
+.city-picker {
+  font-size: 28rpx;
+}
+
+.nav-links text {
+  font-size: 24rpx;
+}
+
+/* 搜索区域定位 */
+.search-container {
+  position: absolute;
+  top: 25%;
+  left: 50rpx;
+  right: 50rpx;
+  color: white;
+}
+
+.main-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 40rpx;
+}
+
+.sub-tabs {
+  margin-bottom: 20rpx;
+}
+
+.sub-tabs text {
+  margin-right: 30rpx;
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+.sub-tabs .active {
+  opacity: 1;
+  font-weight: bold;
+  border-bottom: 4rpx solid #fff;
+}
+
+/* 搜索框 */
+.search-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 8rpx;
+  height: 90rpx;
+  align-items: center;
+  padding-left: 30rpx;
+  overflow: hidden;
+}
+
+.search-bar input {
+  flex: 1;
+  color: #333;
+  font-size: 28rpx;
+}
+
+.search-icon {
+  background-color: #3072f6; /* 贝壳蓝 */
+  padding: 25rpx 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28rpx;
+}
+
+/* 下方房源列表 */
+.content-section {
+  padding: 40rpx 30rpx;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 30rpx;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.more {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.house-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.house-item {
+  width: 48%;
+  margin-bottom: 30rpx;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240rpx;
+}
+
+.image-wrapper image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.tag {
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  background: #fa5741;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+.house-info {
+  margin-top: 10rpx;
+}
+
+.house-name {
+  font-size: 24rpx;
+  margin-bottom: 5rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.house-price {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #fa5741;
+}

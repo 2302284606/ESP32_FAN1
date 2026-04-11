@@ -1,0 +1,152 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header-section">
+    <image class="bg-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20living%20room%20interior%20design%20bright%20spacious%20clean&image_size=landscape_16_9" mode="aspectFill"></image>
+    
+    <view class="nav-bar">
+      <view class="city-picker" bindtap="chooseCity">{{currentCity}} ▼</view>
+      <view class="nav-links">
+        <text bindtap="loginRegister">登录 / 注册</text>
+      </view>
+    </view>
+
+    <view class="search-container">
+      <view class="main-title">开始寻找属于你的家</view>
+      <view class="sub-tabs">
+        <text class="{{activeTab === 'second' ? 'active' : ''}}" bindtap="switchTab" data-tab="second">找二手房</text>
+        <text class="{{activeTab === 'new' ? 'active' : ''}}" bindtap="switchTab" data-tab="new">找新房</text>
+        <text class="{{activeTab === 'rent' ? 'active' : ''}}" bindtap="switchTab" data-tab="rent">找租房</text>
+        <text class="{{activeTab === 'community' ? 'active' : ''}}" bindtap="switchTab" data-tab="community">找小区</text>
+      </view>
+      <view class="search-bar">
+        <input placeholder="想找什么样的家？" bindinput="searchInput" />
+        <view class="search-icon" bindtap="search">
+          <text style="color: #fff;">搜索</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 二手房内容 -->
+  <view class="content-section" wx:if="{{activeTab === 'second'}}">
+    <view class="section-title">
+      <text class="title-text">二手好房</text>
+      <text class="more" bindtap="viewMore">更多佛山二手房 ></text>
+    </view>
+    
+    <view class="house-grid">
+      <view class="house-item" bindtap="viewHouseDetail" data-id="0">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20with%20garden%20and%20pool%20luxury&image_size=square" mode="aspectFill"></image>
+          <view class="tag">豪华别墅</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">日式风格别墅，带花园</view>
+          <view class="house-price">880万</view>
+        </view>
+      </view>
+      <view class="house-item" bindtap="viewHouseDetail" data-id="1">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
+          <view class="tag">新盘特惠</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">全新楼盘，南北通透</view>
+          <view class="house-price">280万</view>
+        </view>
+      </view>
+      <view class="house-item" bindtap="viewHouseDetail" data-id="2">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
+          <view class="tag">拎包入住</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">精装一室，交通便利</view>
+          <view class="house-price">2500元/月</view>
+        </view>
+      </view>
+      <view class="house-item" bindtap="viewHouseDetail" data-id="3">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
+          <view class="tag">品质小区</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">阳光花园，配套完善</view>
+          <view class="house-price">均价: 25000元/㎡</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新房内容 -->
+  <view class="content-section" wx:if="{{activeTab === 'new'}}">
+    <view class="section-title">
+      <text class="title-text">新房推荐</text>
+      <text class="more" bindtap="viewMore">更多佛山新房 ></text>
+    </view>
+    
+    <view class="house-grid">
+      <view class="house-item" bindtap="viewHouseDetail" data-id="1">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
+          <view class="tag">新盘特惠</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">全新楼盘，南北通透</view>
+          <view class="house-price">280万</view>
+        </view>
+      </view>
+      <view class="house-item" bindtap="viewHouseDetail" data-id="0">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20with%20garden%20and%20pool%20luxury&image_size=square" mode="aspectFill"></image>
+          <view class="tag">豪华别墅</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">日式风格别墅，带花园</view>
+          <view class="house-price">880万</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 租房内容 -->
+  <view class="content-section" wx:if="{{activeTab === 'rent'}}">
+    <view class="section-title">
+      <text class="title-text">租房精选</text>
+      <text class="more" bindtap="viewMore">更多佛山租房 ></text>
+    </view>
+    
+    <view class="house-grid">
+      <view class="house-item" bindtap="viewHouseDetail" data-id="2">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
+          <view class="tag">拎包入住</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">精装一室，交通便利</view>
+          <view class="house-price">2500元/月</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小区内容 -->
+  <view class="content-section" wx:if="{{activeTab === 'community'}}">
+    <view class="section-title">
+      <text class="title-text">热门小区</text>
+      <text class="more" bindtap="viewMore">更多佛山小区 ></text>
+    </view>
+    
+    <view class="house-grid">
+      <view class="house-item" bindtap="viewHouseDetail" data-id="3">
+        <view class="image-wrapper">
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
+          <view class="tag">品质小区</view>
+        </view>
+        <view class="house-info">
+          <view class="house-name">阳光花园，配套完善</view>
+          <view class="house-price">均价: 25000元/㎡</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
