@@ -1,0 +1,8 @@
+<button bindtap="addClient">+ 添加客户</button>
+
+<block wx:for="{{list}}" wx:key="_id">
+  <view>
+    <view>{{item.name}}</view>
+    <view>{{item.phone}}</view>
+  </view>
+</block>

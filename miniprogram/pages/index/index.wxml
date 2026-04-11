@@ -1,0 +1,11 @@
+<view>
+  <button bindtap="goAdd">+ 发布房源</button>
+
+  <block wx:for="{{list}}" wx:key="_id">
+    <view bindtap="goDetail" data-id="{{item._id}}">
+      <image src="{{item.images[0]}}" style="width:100%;height:200rpx"/>
+      <view>{{item.title}}</view>
+      <view>{{item.price}} 元</view>
+    </view>
+  </block>
+</view>

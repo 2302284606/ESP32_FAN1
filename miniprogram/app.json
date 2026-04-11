@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/add/add",
+    "pages/client/client",
+    "pages/follow/follow"
+  ],
+  "window": {
+    "navigationBarTitleText": "房源系统"
+  }
+}
