@@ -80,53 +80,52 @@ Page({
 
   chooseImg() {
     wx.chooseImage({
-      count: 9,
+      count: 9 - this.data.images.length,
       success: res => {
-        this.setData({ images: res.tempFilePaths })
+        this.setData({ images: [...this.data.images, ...res.tempFilePaths] })
       }
     })
   },
 
+  // 删除图片
+  deleteImage(e) {
+    const index = e.currentTarget.dataset.index
+    const newImages = this.data.images.filter((item, i) => i !== index)
+    this.setData({ images: newImages })
+  },
+
+  // 返回
+  goBack() {
+    wx.navigateBack()
+  },
+
   submit() {
-    const db = wx.cloud.database()
-
-    Promise.all(
-      this.data.images.map(file => {
-        return wx.cloud.uploadFile({
-          cloudPath: 'house/' + Date.now() + '.jpg',
-          filePath: file
-        })
-      })
-    ).then(res => {
-      const urls = res.map(i => i.fileID)
-
-      if (this.data.id) {
-        // 更新房源
-        db.collection('houses').doc(this.data.id).update({
-          data: {
-            title: this.data.title,
-            price: this.data.price,
-            desc: this.data.desc,
-            images: urls,
-            updateTime: new Date()
-          }
-        }).then(() => {
-          wx.showToast({ title: '更新成功' })
+    wx.cloud.callFunction({
+      name: 'addHouse',
+      data: {
+        title: this.data.title,
+        price: this.data.price,
+        desc: this.data.desc
+      },
+      success: res => {
+        if (res.result.success) {
+          wx.showToast({
+            title: '发布成功'
+          })
           wx.navigateBack()
-        })
-      } else {
-        // 新增房源
-        db.collection('houses').add({
-          data: {
-            title: this.data.title,
-            price: this.data.price,
-            desc: this.data.desc,
-            images: urls,
-            createTime: new Date()
-          }
-        }).then(() => {
-          wx.showToast({ title: '发布成功' })
-          wx.navigateBack()
+        } else {
+          console.error(res.result.err)
+          wx.showToast({
+            title: '发布失败',
+            icon: 'none'
+          })
+        }
+      },
+      fail: err => {
+        console.error(err)
+        wx.showToast({
+          title: '发布失败',
+          icon: 'none'
         })
       }
     })

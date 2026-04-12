@@ -5,7 +5,8 @@
     "pages/add/add",
     "pages/client/client",
     "pages/follow/follow",
-    "pages/city/city"
+    "pages/city/city",
+    "pages/agent/agent"
   ],
   "window": {
     "navigationBarTitleText": "房源系统"

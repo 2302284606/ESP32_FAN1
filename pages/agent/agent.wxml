@@ -1,0 +1,42 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">经纪人管理</view>
+    <view class="empty"></view>
+  </view>
+
+  <view class="agent-section">
+    <view class="avatar-section">
+      <view class="avatar-wrapper" bindtap="chooseAvatar">
+        <image class="avatar" src="{{agent.avatar || 'https://via.placeholder.com/120/3072f6/ffffff?text=头像'}}"></image>
+        <view class="avatar-edit">编辑</view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <view class="label">姓名</view>
+        <input placeholder="请输入姓名" bindinput="input" data-key="name" value="{{agent.name}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">电话</view>
+        <input placeholder="请输入电话" bindinput="input" data-key="phone" value="{{agent.phone}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">公司</view>
+        <input placeholder="请输入公司名称" bindinput="input" data-key="company" value="{{agent.company}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">简介</view>
+        <textarea placeholder="请输入个人简介" bindinput="input" data-key="desc" value="{{agent.desc}}" />
+      </view>
+    </view>
+
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="saveAgent">保存信息</button>
+    </view>
+  </view>
+</scroll-view>

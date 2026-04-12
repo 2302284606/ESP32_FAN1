@@ -2,11 +2,34 @@ Page({
   data: {
     activeTab: 'second',
     searchText: '',
-    currentCity: '佛山'
+    currentCity: '佛山',
+    mediaList: [],
+    houses: []
   },
 
   onLoad() {
-    // 页面加载时的初始化操作
+    this.getHouses()
+  },
+
+  onShow() {
+    this.getHouses()
+  },
+
+  // 获取房源列表
+  getHouses() {
+    const db = wx.cloud.database()
+
+    db.collection('houses')
+      .orderBy('createTime', 'desc')
+      .get()
+      .then(res => {
+        this.setData({
+          houses: res.data
+        })
+      })
+      .catch(err => {
+        console.error(err)
+      })
   },
 
   // 城市选择
@@ -21,6 +44,13 @@ Page({
     wx.showToast({
       title: '登录/注册',
       icon: 'none'
+    })
+  },
+
+  // 经纪人管理
+  goAgent() {
+    wx.navigateTo({
+      url: '/pages/agent/agent'
     })
   },
 
@@ -45,27 +75,6 @@ Page({
     this.setData({
       activeTab: tab
     })
-    
-    let tabName = ''
-    switch(tab) {
-      case 'second':
-        tabName = '二手房'
-        break
-      case 'new':
-        tabName = '新房'
-        break
-      case 'rent':
-        tabName = '租房'
-        break
-      case 'community':
-        tabName = '小区'
-        break
-    }
-    
-    wx.showToast({
-      title: '切换到: ' + tabName,
-      icon: 'none'
-    })
   },
 
   // 查看更多
@@ -82,5 +91,46 @@ Page({
     wx.navigateTo({
       url: '/pages/detail/detail?id=' + id
     })
+  },
+
+  // 选择媒体
+  chooseMedia() {
+    wx.chooseMedia({
+      count: 9,
+      mediaType: ['image', 'video'],
+      sourceType: ['album', 'camera'],
+      maxDuration: 30,
+      camera: 'back',
+      success: (res) => {
+        this.setData({
+          mediaList: [...this.data.mediaList, ...res.tempFiles]
+        })
+      },
+      fail: (err) => {
+        console.log('选择媒体失败:', err)
+      }
+    })
+  },
+
+  // 删除媒体
+  deleteMedia(e) {
+    const index = e.currentTarget.dataset.index
+    const newMediaList = this.data.mediaList.filter((item, i) => i !== index)
+    this.setData({
+      mediaList: newMediaList
+    })
+  },
+
+  // 发布房源
+  goAdd() {
+    wx.navigateTo({
+      url: '/pages/add/add'
+    })
+  },
+
+  // 页面显示时刷新房源列表
+  onShow() {
+    // 这里可以添加获取最新房源列表的逻辑
+    // 例如从云数据库获取数据
   }
 })

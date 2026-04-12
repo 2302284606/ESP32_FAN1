@@ -53,6 +53,7 @@
   "libVersion": "2.12.4",
   "appid": "touristappid",
   "projectname": "房源系统",
+  "cloudfunctionRoot": "cloudfunctions",
   "debugOptions": {
     "hidedInDevtools": []
   },
