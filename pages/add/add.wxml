@@ -1,44 +1,15 @@
-<scroll-view class="container" scroll-y="true">
-  <view class="header">
-    <view class="back" bindtap="goBack">返回</view>
-    <view class="title">{{id ? '编辑房源' : '发布房源'}}</view>
-    <view class="empty"></view>
+<view class="container">
+  <view class="form-item">
+    <input placeholder="标题" bindinput="onTitleInput" />
   </view>
-
-  <view class="form-section">
-    <view class="form-item">
-      <view class="label">标题</view>
-      <input placeholder="请输入房源标题" data-key="title" bindinput="input" value="{{title}}" />
-    </view>
-
-    <view class="form-item">
-      <view class="label">价格</view>
-      <input placeholder="请输入价格" data-key="price" bindinput="input" value="{{price}}" />
-    </view>
-
-    <view class="form-item">
-      <view class="label">描述</view>
-      <textarea placeholder="请输入房源描述" data-key="desc" bindinput="input" value="{{desc}}" />
-    </view>
-
-    <view class="form-item">
-      <view class="label">图片</view>
-      <view class="image-upload">
-        <view class="upload-btn" bindtap="chooseImg">
-          <text class="upload-icon">+</text>
-          <text class="upload-text">添加图片</text>
-        </view>
-        <scroll-view class="image-list" scroll-x="true">
-          <view class="image-item" wx:for="{{images}}" wx:key="index">
-            <image src="{{item}}" mode="aspectFill"></image>
-            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">×</view>
-          </view>
-        </scroll-view>
-      </view>
-    </view>
+  
+  <view class="form-item">
+    <input placeholder="价格" bindinput="onPriceInput" />
   </view>
-
-  <view class="submit-section">
-    <button class="submit-btn" bindtap="submit">{{id ? '更新房源' : '发布房源'}}</button>
+  
+  <view class="form-item">
+    <input placeholder="描述" bindinput="onDescInput" />
   </view>
-</scroll-view>
+  
+  <button bindtap="submit">提交</button>
+</view>

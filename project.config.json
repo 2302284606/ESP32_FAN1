@@ -37,23 +37,12 @@
     "useMultiFrameRuntime": false,
     "useApiHook": false,
     "useApiHostProcess": false,
-    "babelPreprocess": false,
-    "enableEngineNative": false,
-    "useMultiFrameRuntime": false,
-    "useApiHook": false,
-    "useApiHostProcess": false,
-    "babelPreprocess": false,
-    "enableEngineNative": false,
-    "useMultiFrameRuntime": false,
-    "useApiHook": false,
-    "useApiHostProcess": false,
     "babelPreprocess": false
   },
   "compileType": "miniprogram",
   "libVersion": "2.12.4",
   "appid": "touristappid",
   "projectname": "房源系统",
-  "cloudfunctionRoot": "cloudfunctions",
   "debugOptions": {
     "hidedInDevtools": []
   },
