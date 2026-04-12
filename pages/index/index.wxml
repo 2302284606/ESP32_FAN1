@@ -37,96 +37,12 @@
     <view class="house-grid">
       <view class="house-item" wx:for="{{houses}}" wx:key="_id" bindtap="viewHouseDetail" data-id="{{_id}}">
         <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="{{item.image}}" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
+          <image src="{{item.img}}" mode="aspectFill"></image>
           <view class="tag">必看好房</view>
         </view>
         <view class="house-info">
           <view class="house-name">{{item.title}}</view>
-          <view class="house-price">{{item.price}}</view>
-        </view>
-      </view>
-      <view class="house-item" bindtap="viewHouseDetail" data-id="0">
-        <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20with%20garden%20and%20pool%20luxury&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20interior%20design%20bright%20spacious%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20garden%20with%20stone%20and%20water%20feature&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
-          <view class="tag">豪华别墅</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">日式风格别墅，带花园</view>
-          <view class="house-price">880万</view>
-        </view>
-      </view>
-      <view class="house-item" bindtap="viewHouseDetail" data-id="1">
-        <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20living%20room%20interior%20design%20bright%20spacious%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20bedroom%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
-          <view class="tag">新盘特惠</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">全新楼盘，南北通透</view>
-          <view class="house-price">280万</view>
-        </view>
-      </view>
-      <view class="house-item" bindtap="viewHouseDetail" data-id="2">
-        <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20studio%20apartment%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20bathroom%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
-          <view class="tag">拎包入住</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">精装一室，交通便利</view>
-          <view class="house-price">2500元/月</view>
-        </view>
-      </view>
-      <view class="house-item" bindtap="viewHouseDetail" data-id="3">
-        <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20community%20amenities%20swimming%20pool%20garden&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20apartment%20interior%20living%20room%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
-          <view class="tag">品质小区</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">阳光花园，配套完善</view>
-          <view class="house-price">均价: 25000元/㎡</view>
+          <view class="house-price">{{item.price}}元</view>
         </view>
       </view>
     </view>
@@ -142,42 +58,12 @@
     <view class="house-grid">
       <view class="house-item" bindtap="viewHouseDetail" data-id="1">
         <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20living%20room%20interior%20design%20bright%20spacious%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20bedroom%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
           <view class="tag">新盘特惠</view>
         </view>
         <view class="house-info">
           <view class="house-name">全新楼盘，南北通透</view>
           <view class="house-price">280万</view>
-        </view>
-      </view>
-      <view class="house-item" bindtap="viewHouseDetail" data-id="0">
-        <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20with%20garden%20and%20pool%20luxury&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20villa%20interior%20design%20bright%20spacious%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20japanese%20style%20garden%20with%20stone%20and%20water%20feature&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
-          <view class="tag">豪华别墅</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">日式风格别墅，带花园</view>
-          <view class="house-price">880万</view>
         </view>
       </view>
     </view>
@@ -193,17 +79,7 @@
     <view class="house-grid">
       <view class="house-item" bindtap="viewHouseDetail" data-id="2">
         <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20studio%20apartment%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20bathroom%20interior%20design%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
           <view class="tag">拎包入住</view>
         </view>
         <view class="house-info">
@@ -224,17 +100,7 @@
     <view class="house-grid">
       <view class="house-item" bindtap="viewHouseDetail" data-id="3">
         <view class="image-wrapper">
-          <swiper autoplay indicator-dots>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20community%20amenities%20swimming%20pool%20garden&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-            <swiper-item>
-              <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20apartment%20interior%20living%20room%20bright%20clean&image_size=square" mode="aspectFill"></image>
-            </swiper-item>
-          </swiper>
+          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
           <view class="tag">品质小区</view>
         </view>
         <view class="house-info">
@@ -259,7 +125,7 @@
 </scroll-view>
 
 <!-- 悬浮发布按钮 -->
-<view class="upload-fab" bindtap="chooseMedia">
+<view class="upload-fab" bindtap="goAdd">
   <text class="fab-icon">+</text>
   <text class="fab-text">发布房源</text>
 </view>
