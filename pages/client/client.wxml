@@ -1,8 +1,33 @@
-<button bindtap="addClient">+ 添加客户</button>
-
-<block wx:for="{{list}}" wx:key="_id">
-  <view>
-    <view>{{item.name}}</view>
-    <view>{{item.phone}}</view>
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">客户管理</view>
+    <view class="add-btn" bindtap="addClient">+ 添加客户</view>
   </view>
-</block>
+
+  <view class="search-bar">
+    <input placeholder="搜索客户" bindinput="searchInput" />
+  </view>
+
+  <view class="client-list">
+    <view class="client-item" wx:for="{{list}}" wx:key="_id" bindtap="viewClient" data-id="{{_id}}">
+      <view class="client-avatar">
+        <text class="avatar-text">{{item.name.charAt(0)}}</text>
+      </view>
+      <view class="client-info">
+        <view class="client-name">{{item.name}}</view>
+        <view class="client-phone">{{item.phone || '暂无电话'}}</view>
+      </view>
+      <view class="client-actions">
+        <view class="action-btn call" bindtap="callClient" data-phone="{{item.phone}}">📞</view>
+        <view class="action-btn follow" bindtap="goFollow" data-id="{{_id}}">📝</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{list.length === 0}}">
+    <view class="empty-icon">👥</view>
+    <text class="empty-text">暂无客户</text>
+    <view class="empty-btn" bindtap="addClient">添加客户</view>
+  </view>
+</scroll-view>

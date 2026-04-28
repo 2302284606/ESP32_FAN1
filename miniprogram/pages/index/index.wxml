@@ -1,11 +1,84 @@
-<view>
-  <button bindtap="goAdd">+ 发布房源</button>
+<!-- 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-title">房源系统</view>
+  <view class="nav-right">
+    <view class="nav-more">•••</view>
+    <view class="nav-minus">－</view>
+    <view class="nav-eye">⦿</view>
+  </view>
+</view>
 
-  <block wx:for="{{list}}" wx:key="_id">
-    <view bindtap="goDetail" data-id="{{item._id}}">
-      <image src="{{item.images[0]}}" style="width:100%;height:200rpx"/>
-      <view>{{item.title}}</view>
-      <view>{{item.price}} 元</view>
+<!-- 城市选择和登录区 -->
+<view class="city-login">
+  <view class="city-select">佛山 ▾</view>
+  <view class="login-area">
+    <text class="login-text">登录 / 注册</text>
+    <text class="broker-manage">经纪人管理</text>
+  </view>
+</view>
+
+<!-- 主横幅 -->
+<view class="main-banner">
+  <view class="banner-content">
+    <view class="banner-title">开始寻找属于你的家</view>
+    <view class="banner-buttons">
+      <view class="banner-btn">找二手房</view>
+      <view class="banner-btn">找新房</view>
+      <view class="banner-btn">找租房</view>
+      <view class="banner-btn">找小区</view>
     </view>
-  </block>
+    <view class="search-box">
+      <input class="search-input" placeholder="想找什么样的家?" />
+      <view class="search-button">搜索</view>
+    </view>
+  </view>
+</view>
+
+<!-- 二手房列表 -->
+<view class="second-hand-section">
+  <view class="section-header">
+    <text class="section-title">二手房</text>
+    <text class="section-more">更多佛山二手房 ›</text>
+  </view>
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houseList}}" wx:key="index">
+      <image class="house-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="house-tag">必看好房</view>
+      <view class="house-info">
+        <text class="house-title">{{item.title}}</text>
+        <text class="house-price">{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 相册入口 -->
+<view class="gallery-section" bindtap="goToGallery">
+  <view class="gallery-header-row">
+    <text class="gallery-title">📷 房源相册</text>
+    <text class="gallery-count">{{imageCount}}张图片</text>
+  </view>
+  <view class="gallery-preview" wx:if="{{previewImages.length > 0}}">
+    <image class="preview-img" wx:for="{{previewImages}}" wx:key="index" src="{{item}}" mode="aspectFill"></image>
+    <view class="gallery-more" wx:if="{{imageCount > 3}}">
+      <text class="more-text">+{{imageCount - 3}}</text>
+    </view>
+  </view>
+  <view class="gallery-empty" wx:else>
+    <text class="empty-tip">点击查看相册</text>
+  </view>
+</view>
+
+<!-- 发布房源按钮 -->
+<view class="publish-button">
+  <text class="publish-icon">+</text>
+  <text class="publish-text">发布房源</text>
+</view>
+
+<!-- 底部tab栏 -->
+<view class="bottom-tab">
+  <view class="tab-item active" wx:for="{{bottomTabList}}" wx:key="index" bindtap="switchBottomTab" data-index="{{index}}">
+    <view class="tab-icon {{item.activeClass}}">{{item.icon}}</view>
+    <text class="tab-name">{{item.name}}</text>
+  </view>
 </view>

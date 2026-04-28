@@ -1,22 +1,89 @@
-<view class="container">
-  <view class="form-item">
-    <input placeholder="标题" bindinput="onTitleInput" />
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">{{isEdit ? '编辑房源' : '发布房源'}}</view>
+    <view class="empty"></view>
   </view>
-  
-  <view class="form-item">
-    <input placeholder="价格" bindinput="onPriceInput" />
+
+  <view class="form-section">
+    <view class="form-item">
+      <view class="label"><text class="required">*</text>标题</view>
+      <input class="input" placeholder="请输入房源标题" bindinput="onTitleInput" value="{{title}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label"><text class="required">*</text>价格</view>
+      <view class="input-wrap">
+        <input class="input" placeholder="请输入价格" bindinput="onPriceInput" value="{{price}}" />
+        <text class="unit">元</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label"><text class="required">*</text>面积</view>
+      <view class="input-wrap">
+        <input class="input" placeholder="请输入面积" bindinput="onAreaInput" value="{{area}}" type="digit" />
+        <text class="unit">m²</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">户型</view>
+      <input class="input" placeholder="如：3室2厅2卫" bindinput="onLayoutInput" value="{{layout}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">楼层</view>
+      <input class="input" placeholder="如：中层/共18层" bindinput="onFloorInput" value="{{floor}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">朝向</view>
+      <input class="input" placeholder="如：南北通透" bindinput="onDirectionInput" value="{{direction}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">装修</view>
+      <view class="grid">
+        <view wx:for="{{decorationTypes}}" wx:key="index"
+              class="grid-item {{selectedDeco == item ? 'active' : ''}}"
+              bindtap="selectDeco" data-val="{{item}}">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">小区</view>
+      <input class="input" placeholder="请输入小区名称" bindinput="onCommunityInput" value="{{community}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">地址</view>
+      <input class="input" placeholder="请输入详细地址" bindinput="onAddressInput" value="{{address}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">描述</view>
+      <textarea class="textarea" placeholder="请输入房源描述" bindinput="onDescInput" value="{{desc}}" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">房源图片</view>
+      <view class="image-upload">
+        <view class="upload-btn" bindtap="chooseImage">
+          <view class="upload-icon">+</view>
+          <text class="upload-text">添加图片</text>
+        </view>
+        <view class="image-list">
+          <view class="image-item" wx:for="{{images}}" wx:key="index">
+            <image src="{{item}}" mode="aspectFill"></image>
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">×</view>
+          </view>
+        </view>
+      </view>
+    </view>
   </view>
-  
-  <view class="form-item">
-    <input placeholder="描述" bindinput="onDescInput" />
+
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submit">提交发布</button>
   </view>
-  
-  <view class="form-item">
-    <button bindtap="chooseImage">选择图片</button>
-    <block wx:for="{{images}}" wx:key="index">
-      <image src="{{item}}" mode="aspectFill" style="width: 200rpx; height: 200rpx; margin: 10rpx 0;"></image>
-    </block>
-  </view>
-  
-  <button bindtap="submit">提交</button>
-</view>
+</scroll-view>

@@ -1,0 +1,321 @@
+/* 全局样式重置 */
+page {
+  background: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  height: 88rpx;
+  box-sizing: border-box;
+}
+.nav-title {
+  font-size: 40rpx;
+  font-weight: 500;
+  color: #000;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.nav-more, .nav-eye {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #333;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+.search-city {
+  font-size: 32rpx;
+  color: #333;
+  margin-right: 20rpx;
+}
+.search-input {
+  flex: 1;
+  height: 70rpx;
+  background: #f5f5f5;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+}
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+}
+.search-placeholder {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 功能入口区 */
+.func-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 30rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.func-item {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+.func-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #fff;
+  margin-bottom: 16rpx;
+}
+.bg-green { background: #60d379; }
+.bg-red { background: #f76a3c; }
+.bg-yellow { background: #ffc13b; }
+.bg-blue { background: #54c7f7; }
+.func-name {
+  font-size: 30rpx;
+  color: #333;
+}
+
+/* 装修工具区 */
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 30rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.tool-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.tool-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.tool-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 装修banner */
+.banner {
+  background: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.banner-left {
+  padding: 40rpx 30rpx;
+  background: #d9c9b8;
+  position: relative;
+}
+.banner-title {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+.banner-sub {
+  font-size: 28rpx;
+  color: #fff;
+  opacity: 0.8;
+}
+.banner-desc {
+  font-size: 30rpx;
+  color: #fff;
+  margin-bottom: 30rpx;
+}
+.banner-btn {
+  width: 240rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  background: #fff;
+  border-radius: 8rpx;
+  border: none;
+  font-size: 30rpx;
+  color: #333;
+  text-align: center;
+  padding: 0;
+}
+.banner-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+.banner-brand {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+.brand-logo {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #0088cc;
+  margin-right: 20rpx;
+}
+.brand-desc {
+  font-size: 28rpx;
+  color: #666;
+  flex: 1;
+}
+.brand-arrow {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 推荐tab栏 */
+.tab-bar {
+  display: flex;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.tab-item {
+  font-size: 32rpx;
+  color: #666;
+  margin-right: 40rpx;
+  padding-bottom: 10rpx;
+}
+.tab-item.active {
+  color: #0088cc;
+  border-bottom: 4rpx solid #0088cc;
+}
+
+/* 房源列表 */
+.house-list {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 20rpx;
+  gap: 20rpx;
+}
+.house-item {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+.house-img {
+  width: 100%;
+  height: 360rpx;
+}
+.house-location {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+}
+.location-icon {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 8rpx;
+}
+.location-text {
+  font-size: 26rpx;
+  color: #666;
+}
+.house-info {
+  padding: 10rpx 20rpx 20rpx;
+}
+.house-tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background: #e6f3ff;
+  color: #0088cc;
+  border-radius: 4rpx;
+  font-size: 26rpx;
+  margin-right: 8rpx;
+}
+.house-title {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* 底部tab栏 */
+.bottom-tab {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  z-index: 999;
+}
+.bottom-tab .tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.tab-icon {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+.tab-icon.active {
+  color: #0088cc;
+  background: #0088cc;
+  border-radius: 50%;
+  color: #fff;
+}
+.tab-name {
+  font-size: 24rpx;
+  color: #999;
+}
+.bottom-tab .tab-item.active .tab-name {
+  color: #0088cc;
+}

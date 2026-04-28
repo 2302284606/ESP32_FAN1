@@ -1,0 +1,26 @@
+<view class="gallery-container">
+  <view class="gallery-header">
+    <text class="gallery-title">房源相册</text>
+    <view class="upload-btn" bindtap="chooseImage">
+      <text class="upload-icon">+</text>
+    </view>
+  </view>
+  
+  <view class="image-grid" wx:if="{{images.length > 0}}">
+    <view 
+      class="image-item" 
+      wx:for="{{images}}" 
+      wx:key="index" 
+      bindtap="previewImage" 
+      data-index="{{index}}"
+    >
+      <image class="grid-image" src="{{item}}" mode="aspectFill"></image>
+      <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">✕</view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">🖼️</view>
+    <text class="empty-text">暂无图片，点击上方按钮上传</text>
+  </view>
+</view>

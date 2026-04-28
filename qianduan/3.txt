@@ -1,0 +1,54 @@
+Page({
+  data: {
+    // 功能入口数据
+    funcList: [
+      { icon: "🏠", name: "二手房", bgClass: "bg-green" },
+      { icon: "📍", name: "新房", bgClass: "bg-red" },
+      { icon: "🧳", name: "租房", bgClass: "bg-yellow" },
+      { icon: "🔨", name: "装修", bgClass: "bg-red" },
+      { icon: "🏪", name: "商铺办公", bgClass: "bg-blue" }
+    ],
+    // 装修工具数据
+    toolList: [
+      { icon: "➕", name: "装修报价" },
+      { icon: "🖼️", name: "装修案例" },
+      { icon: "🪛", name: "装修知识" },
+      { icon: "🏆", name: "找房榜" }
+    ],
+    // tab栏数据
+    tabList: ["推荐", "二手房", "新房", "租房", "装修"],
+    // 底部tab数据
+    bottomTabList: [
+      { icon: "⌂", name: "首页", activeClass: "active" },
+      { icon: "🪐", name: "看看" },
+      { icon: "▣", name: "我家" },
+      { icon: "💬", name: "消息" },
+      { icon: "😊", name: "个人中心" }
+    ],
+    // 房源列表数据
+    houseList: [
+      {
+        img: "/images/house1.jpg",
+        location: "大沥·雍怡雅居",
+        title: "2室2厅71平西南房 满五沂佛山两站全天安保"
+      },
+      {
+        img: "/images/house2.jpg",
+        location: "大沥·雍怡雅居",
+        title: "大浩湖雍怡雅居 诚心出售 看中可谈"
+      }
+    ]
+  },
+
+  // 切换顶部tab
+  switchTab(e) {
+    const index = e.currentTarget.dataset.index;
+    // 可根据需求实现tab切换逻辑
+  },
+
+  // 切换底部tab
+  switchBottomTab(e) {
+    const index = e.currentTarget.dataset.index;
+    // 可根据需求实现底部tab跳转逻辑
+  }
+})

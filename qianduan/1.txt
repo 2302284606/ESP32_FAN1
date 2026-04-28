@@ -1,0 +1,78 @@
+<!-- 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-title">贝壳找房</view>
+  <view class="nav-right">
+    <view class="nav-more">•••</view>
+    <view class="nav-eye">⦿</view>
+  </view>
+</view>
+
+<!-- 搜索栏 -->
+<view class="search-bar">
+  <view class="search-city">佛山 ▾</view>
+  <view class="search-input">
+    <image class="search-icon" src="/images/search.png" mode="aspectFit"></image>
+    <text class="search-placeholder">你想住在哪?</text>
+  </view>
+</view>
+
+<!-- 功能入口区 -->
+<view class="func-grid">
+  <view class="func-item" wx:for="{{funcList}}" wx:key="index">
+    <view class="func-icon {{item.bgClass}}">{{item.icon}}</view>
+    <text class="func-name">{{item.name}}</text>
+  </view>
+</view>
+
+<!-- 装修工具区 -->
+<view class="tool-grid">
+  <view class="tool-item" wx:for="{{toolList}}" wx:key="index">
+    <view class="tool-icon">{{item.icon}}</view>
+    <text class="tool-name">{{item.name}}</text>
+  </view>
+</view>
+
+<!-- 装修广告banner -->
+<view class="banner">
+  <view class="banner-left">
+    <view class="banner-title">设计我家 <text class="banner-sub">200万+人已获取</text></view>
+    <view class="banner-desc">看看我的房子怎么装</view>
+    <button class="banner-btn">获取装修方案</button>
+  </view>
+  <view class="banner-right">
+    <image class="banner-img" src="/images/banner.jpg" mode="aspectFill"></image>
+  </view>
+  <view class="banner-brand">
+    <text class="brand-logo">sd°圣都整装</text>
+    <text class="brand-desc">贝壳直营家装品牌</text>
+    <text class="brand-arrow">›</text>
+  </view>
+</view>
+
+<!-- 推荐tab栏 -->
+<view class="tab-bar">
+  <text class="tab-item active" wx:for="{{tabList}}" wx:key="index" bindtap="switchTab" data-index="{{index}}">{{item}}</text>
+</view>
+
+<!-- 房源列表 -->
+<view class="house-list">
+  <view class="house-item" wx:for="{{houseList}}" wx:key="index">
+    <image class="house-img" src="{{item.img}}" mode="aspectFill"></image>
+    <view class="house-location">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{item.location}}</text>
+    </view>
+    <view class="house-info">
+      <text class="house-tag">二手</text>
+      <text class="house-title">{{item.title}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部tab栏 -->
+<view class="bottom-tab">
+  <view class="tab-item active" wx:for="{{bottomTabList}}" wx:key="index" bindtap="switchBottomTab" data-index="{{index}}">
+    <view class="tab-icon {{item.activeClass}}">{{item.icon}}</view>
+    <text class="tab-name">{{item.name}}</text>
+  </view>
+</view>

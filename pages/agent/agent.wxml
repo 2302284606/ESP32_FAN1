@@ -1,42 +1,89 @@
 <scroll-view class="container" scroll-y="true">
   <view class="header">
     <view class="back" bindtap="goBack">返回</view>
-    <view class="title">经纪人管理</view>
+    <view class="title">个人中心</view>
     <view class="empty"></view>
   </view>
 
-  <view class="agent-section">
-    <view class="avatar-section">
-      <view class="avatar-wrapper" bindtap="chooseAvatar">
-        <image class="avatar" src="{{agent.avatar || 'https://via.placeholder.com/120/3072f6/ffffff?text=头像'}}"></image>
-        <view class="avatar-edit">编辑</view>
+  <view class="profile-section">
+    <view class="avatar-wrapper" bindtap="chooseAvatar">
+      <image class="avatar" src="{{agent.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20real%20estate%20agent%20portrait&image_size=square'}}"></image>
+      <view class="avatar-edit">编辑</view>
+    </view>
+    <view class="profile-info">
+      <view class="profile-name">{{agent.name || '点击编辑姓名'}}</view>
+      <view class="profile-phone">{{agent.phone || '点击编辑电话'}}</view>
+      <view class="profile-company">{{agent.company || '点击编辑公司'}}</view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stat-item">
+      <view class="stat-value">128</view>
+      <view class="stat-label">在售房源</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value">28</view>
+      <view class="stat-label">本月成交</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value">5.0</view>
+      <view class="stat-label">客户好评</view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goMyHouses">
+      <view class="menu-icon">🏠</view>
+      <text class="menu-text">我的房源</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goClients">
+      <view class="menu-icon">👥</view>
+      <text class="menu-text">客户管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFollow">
+      <view class="menu-icon">📝</view>
+      <text class="menu-text">跟进记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goEstimate">
+      <view class="menu-icon">📊</view>
+      <text class="menu-text">房贷计算</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goSettings">
+      <view class="menu-icon">⚙️</view>
+      <text class="menu-text">设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="edit-section">
+    <view class="section-title">编辑资料</view>
+    <view class="edit-form">
+      <view class="edit-item">
+        <view class="edit-label">姓名</view>
+        <input class="edit-input" placeholder="请输入姓名" bindinput="input" data-key="name" value="{{agent.name}}" />
+      </view>
+      <view class="edit-item">
+        <view class="edit-label">电话</view>
+        <input class="edit-input" placeholder="请输入电话" bindinput="input" data-key="phone" value="{{agent.phone}}" />
+      </view>
+      <view class="edit-item">
+        <view class="edit-label">公司</view>
+        <input class="edit-input" placeholder="请输入公司名称" bindinput="input" data-key="company" value="{{agent.company}}" />
+      </view>
+      <view class="edit-item">
+        <view class="edit-label">简介</view>
+        <textarea class="edit-textarea" placeholder="请输入个人简介" bindinput="input" data-key="desc" value="{{agent.desc}}" />
       </view>
     </view>
-
-    <view class="form-section">
-      <view class="form-item">
-        <view class="label">姓名</view>
-        <input placeholder="请输入姓名" bindinput="input" data-key="name" value="{{agent.name}}" />
-      </view>
-
-      <view class="form-item">
-        <view class="label">电话</view>
-        <input placeholder="请输入电话" bindinput="input" data-key="phone" value="{{agent.phone}}" />
-      </view>
-
-      <view class="form-item">
-        <view class="label">公司</view>
-        <input placeholder="请输入公司名称" bindinput="input" data-key="company" value="{{agent.company}}" />
-      </view>
-
-      <view class="form-item">
-        <view class="label">简介</view>
-        <textarea placeholder="请输入个人简介" bindinput="input" data-key="desc" value="{{agent.desc}}" />
-      </view>
-    </view>
-
-    <view class="submit-section">
-      <button class="submit-btn" bindtap="saveAgent">保存信息</button>
+    <view class="save-btn-wrap">
+      <button class="save-btn" bindtap="saveAgent">保存信息</button>
     </view>
   </view>
 </scroll-view>

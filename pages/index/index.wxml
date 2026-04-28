@@ -1,131 +1,103 @@
-<scroll-view class="container" scroll-y="true">
-  <view class="header-section">
-    <image class="bg-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20living%20room%20interior%20design%20bright%20spacious%20clean&image_size=landscape_16_9" mode="aspectFill"></image>
-    
-    <view class="nav-bar">
-      <view class="city-picker" bindtap="chooseCity">{{currentCity}} ▼</view>
-      <view class="nav-links">
-          <text bindtap="loginRegister">登录 / 注册</text>
-          <text bindtap="goAgent" style="margin-left: 30rpx;">经纪人管理</text>
-        </view>
-    </view>
+<view class="nav-bar">
+  <view class="nav-title">创客地产</view>
+  <view class="nav-right">
+    <view class="nav-more">•••</view>
+    <view class="nav-minus">－</view>
+    <view class="nav-eye">⦿</view>
+  </view>
+</view>
 
-    <view class="search-container">
-      <view class="main-title">开始寻找属于你的家</view>
-      <view class="sub-tabs">
-        <text class="{{activeTab === 'second' ? 'active' : ''}}" bindtap="switchTab" data-tab="second">找二手房</text>
-        <text class="{{activeTab === 'new' ? 'active' : ''}}" bindtap="switchTab" data-tab="new">找新房</text>
-        <text class="{{activeTab === 'rent' ? 'active' : ''}}" bindtap="switchTab" data-tab="rent">找租房</text>
-        <text class="{{activeTab === 'community' ? 'active' : ''}}" bindtap="switchTab" data-tab="community">找小区</text>
-      </view>
-      <view class="search-bar">
-        <input placeholder="想找什么样的家？" bindinput="searchInput" />
-        <view class="search-icon" bindtap="search">
-          <text style="color: #fff;">搜索</text>
-        </view>
-      </view>
+<view class="main-banner">
+  <view class="banner-content">
+    <view class="banner-title">欢迎加入佛山购房群</view>
+    <view class="banner-desc">
+      <text>"佛山购房政策是什么?"</text>
+      <text>"五区房源推荐"</text>
+      <text>"禅城品质房源"</text>
+    </view>
+    <view class="banner-btn-wrap">
+      <view class="banner-btn">加入群聊</view>
     </view>
   </view>
+</view>
 
-  <!-- 二手房内容 -->
-  <view class="content-section" wx:if="{{activeTab === 'second'}}">
-    <view class="section-title">
-      <text class="title-text">二手好房</text>
-      <text class="more" bindtap="viewMore">更多佛山二手房 ></text>
+<view class="city-search">
+  <view class="city-select" bindtap="chooseCity">{{currentCity}} ▾</view>
+  <view class="search-box">
+    <input class="search-input" placeholder="你想住在哪?" bindinput="searchInput" />
+    <view class="search-button" bindtap="search">搜索</view>
+  </view>
+</view>
+
+<view class="function-grid">
+  <view class="function-item" wx:for="{{functionList}}" wx:key="index" bindtap="goFunction" data-index="{{index}}">
+    <view class="function-icon" style="background: {{item.bgColor}}">{{item.icon}}</view>
+    <text class="function-name">{{item.name}}</text>
+  </view>
+</view>
+
+<view class="sub-function-grid">
+  <view class="sub-function-item" wx:for="{{subFunctionList}}" wx:key="index" bindtap="goSubFunction" data-index="{{index}}">
+    <view class="sub-function-icon">{{item.icon}}</view>
+    <text class="sub-function-name">{{item.name}}</text>
+  </view>
+</view>
+
+<view class="info-section">
+  <view class="info-item">
+    <view class="info-title">行情播报</view>
+    <view class="info-row">
+      <view class="info-label">成交均价</view>
+      <view class="info-value">10392元/㎡</view>
     </view>
-    
-    <view class="house-grid">
-      <view class="house-item" wx:for="{{houses}}" wx:key="_id" bindtap="viewHouseDetail" data-id="{{_id}}">
-        <view class="image-wrapper">
-          <image src="{{item.img}}" mode="aspectFill"></image>
-          <view class="tag">必看好房</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">{{item.title}}</view>
-          <view class="house-price">{{item.price}}元</view>
-        </view>
+    <view class="info-row">
+      <view class="info-label">比上日</view>
+      <view class="info-change">↑8.5%</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">成交量</view>
+      <view class="info-value">91套</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">比上日</view>
+      <view class="info-change">↑7.1%</view>
+    </view>
+    <view class="info-more" bindtap="goEstimate">更多行情 ›</view>
+  </view>
+  <view class="info-item design-home">
+    <view class="info-title">设计我家</view>
+    <image class="design-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20living%20room%20interior%20design%20bright%20clean%20comfortable&image_size=square" mode="aspectFill"></image>
+    <text class="design-desc">多种风格效果</text>
+    <view class="design-more" bindtap="goDesign">看看我家装修方案 ›</view>
+  </view>
+</view>
+
+<view class="house-section">
+  <view class="section-header">
+    <text class="section-title">推荐房源</text>
+    <text class="section-more" bindtap="viewMore">更多佛山二手房 ›</text>
+  </view>
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houses}}" wx:key="_id">
+      <image class="house-img" src="{{item.images && item.images[0] || item.img || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20house%20exterior%20real%20estate&image_size=square'}}" mode="aspectFill"></image>
+      <view class="house-tag">必看好房</view>
+      <view class="house-info" bindtap="viewHouseDetail" data-id="{{_id}}">
+        <text class="house-title">{{item.title}}</text>
+        <text class="house-price">{{item.price}}</text>
       </view>
+      <view class="house-delete" bindtap="deleteHouse" data-id="{{_id}}" catchtap>删除</view>
     </view>
   </view>
+</view>
 
-  <!-- 新房内容 -->
-  <view class="content-section" wx:if="{{activeTab === 'new'}}">
-    <view class="section-title">
-      <text class="title-text">新房推荐</text>
-      <text class="more" bindtap="viewMore">更多佛山新房 ></text>
-    </view>
-    
-    <view class="house-grid">
-      <view class="house-item" bindtap="viewHouseDetail" data-id="1">
-        <view class="image-wrapper">
-          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=new%20modern%20apartment%20building%20construction%20clean%20architecture&image_size=square" mode="aspectFill"></image>
-          <view class="tag">新盘特惠</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">全新楼盘，南北通透</view>
-          <view class="house-price">280万</view>
-        </view>
-      </view>
-    </view>
+<view class="publish-button" bindtap="goAdd">
+  <text class="publish-icon">+</text>
+  <text class="publish-text">发布房源</text>
+</view>
+
+<view class="bottom-tab">
+  <view class="tab-item {{activeTab === index ? 'active' : ''}}" wx:for="{{bottomTabList}}" wx:key="index" bindtap="switchBottomTab" data-index="{{index}}">
+    <view class="tab-icon">{{item.icon}}</view>
+    <text class="tab-name">{{item.name}}</text>
   </view>
-
-  <!-- 租房内容 -->
-  <view class="content-section" wx:if="{{activeTab === 'rent'}}">
-    <view class="section-title">
-      <text class="title-text">租房精选</text>
-      <text class="more" bindtap="viewMore">更多佛山租房 ></text>
-    </view>
-    
-    <view class="house-grid">
-      <view class="house-item" bindtap="viewHouseDetail" data-id="2">
-        <view class="image-wrapper">
-          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20rental%20apartment%20interior%20bright%20clean&image_size=square" mode="aspectFill"></image>
-          <view class="tag">拎包入住</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">精装一室，交通便利</view>
-          <view class="house-price">2500元/月</view>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 小区内容 -->
-  <view class="content-section" wx:if="{{activeTab === 'community'}}">
-    <view class="section-title">
-      <text class="title-text">热门小区</text>
-      <text class="more" bindtap="viewMore">更多佛山小区 ></text>
-    </view>
-    
-    <view class="house-grid">
-      <view class="house-item" bindtap="viewHouseDetail" data-id="3">
-        <view class="image-wrapper">
-          <image src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20residential%20community%20with%20green%20areas%20clean&image_size=square" mode="aspectFill"></image>
-          <view class="tag">品质小区</view>
-        </view>
-        <view class="house-info">
-          <view class="house-name">阳光花园，配套完善</view>
-          <view class="house-price">均价: 25000元/㎡</view>
-        </view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 媒体预览区域 -->
-  <view class="media-preview" wx:if="{{mediaList.length > 0}}">
-    <view class="preview-title">已选择的媒体</view>
-    <view class="media-grid">
-      <view class="media-item" wx:for="{{mediaList}}" wx:key="index">
-        <image wx:if="{{item.type === 'image'}}" src="{{item.tempFilePath}}" mode="aspectFill"></image>
-        <video wx:else src="{{item.tempFilePath}}" controls></video>
-        <view class="media-delete" bindtap="deleteMedia" data-index="{{index}}">×</view>
-      </view>
-    </view>
-  </view>
-</scroll-view>
-
-<!-- 悬浮发布按钮 -->
-<view class="upload-fab" bindtap="goAdd">
-  <text class="fab-icon">+</text>
-  <text class="fab-text">发布房源</text>
 </view>
