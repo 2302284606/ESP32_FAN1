@@ -20,36 +20,47 @@ def ensure_git_repo():
         run_git_command("git remote remove origin")
         run_git_command(f"git remote add origin {GIT_REPO_URL}")
 
-def check_clean_workdir():
-    code, out, err = run_git_command("git status --porcelain")
+def show_diff():
+    code, out, err = run_git_command("git diff --name-status")
     if out:
-        print("[警告] 当前有未提交改动，请先处理：\n", out)
-        return False
-    return True
+        print("\n[未提交改动文件列表]")
+        print(out)
+    else:
+        print("\n工作区干净，无未提交改动。")
 
-def create_branch_and_merge():
-    if not check_clean_workdir(): return
-    branch_name = input("输入新分支名 (默认 feature_auto): ").strip() or "feature_auto"
+def save_to_new_branch():
+    """保存改动到新分支，不破坏主分支"""
+    show_diff()
+    branch_name = input("\n输入新分支名 (默认 feature_auto): ").strip() or "feature_auto"
     code, out, err = run_git_command("git branch --list")
-    if branch_name in out.split(): branch_name += "_" + time.strftime("%Y%m%d%H%M%S")
-    code, out, err = run_git_command(f"git checkout -b {branch_name}")
-    if code != 0: print(f"[失败] 创建分支失败：{err}"); return
+    if branch_name in out.split():
+        branch_name += "_" + time.strftime("%Y%m%d%H%M%S")
+        print(f"[提示] 分支已存在，自动改名为 {branch_name}")
+
+    run_git_command(f"git checkout -b {branch_name}")
+    
     run_git_command("git add .")
-    run_git_command(f'git commit -m "auto commit on {branch_name}"')
+    run_git_command(f'git commit -m "save work to {branch_name}"')
+    
     run_git_command(f"git push -u origin {branch_name}")
-    choice = input(f"是否将 {branch_name} 合并到 {GIT_BRANCH}? (y/n): ").strip().lower()
-    if choice != "y": print("已保留分支，未合并"); return
-    run_git_command(f"git fetch origin {GIT_BRANCH}")
-    run_git_command(f"git checkout {GIT_BRANCH}")
-    run_git_command(f"git rebase origin/{GIT_BRANCH}")
-    code, out, err = run_git_command(f"git merge --no-commit {branch_name}")
-    if "CONFLICT" in out + err: print("[冲突] 请手动解决冲突"); run_git_command("git merge --abort"); return
-    run_git_command(f'git commit -m "merge {branch_name} into {GIT_BRANCH}"')
-    run_git_command(f"git push origin {GIT_BRANCH}")
-    print(f"[成功] 分支 {branch_name} 已合并并推送到 {GIT_BRANCH}")
+    print(f"\n[成功] 当前改动已保存到新分支 {branch_name}")
+
+    choice = input("是否要合并到主分支? (y/n, 默认 n): ").strip().lower() or "n"
+    if choice == "y":
+        run_git_command(f"git checkout {GIT_BRANCH}")
+        run_git_command(f"git pull --rebase origin {GIT_BRANCH}")
+        code, out, err = run_git_command(f"git merge --no-commit {branch_name}")
+        if "CONFLICT" in out + err:
+            print("[冲突] 请手动解决冲突")
+            run_git_command("git merge --abort")
+        else:
+            run_git_command(f'git commit -m "merge {branch_name} into {GIT_BRANCH}"')
+            run_git_command(f"git push origin {GIT_BRANCH}")
+            print(f"[成功] 分支 {branch_name} 已合并到 {GIT_BRANCH}")
+    else:
+        print("[提示] 分支已保留，未合并到主分支。")
 
 def push():
-    if not check_clean_workdir(): return
     run_git_command("git add .")
     run_git_command('git commit -m "auto sync"')
     run_git_command(f"git push origin {GIT_BRANCH}")
@@ -57,7 +68,6 @@ def push():
 def pull(): run_git_command(f"git pull --rebase origin {GIT_BRANCH}")
 
 def reset_remote():
-    if not check_clean_workdir(): return
     run_git_command("git add .")
     run_git_command('git commit -m "reset sync"')
     if input("确认强制覆盖远程? (y/n): ").strip().lower() == "y":
@@ -68,25 +78,26 @@ def status():
     print(out if out else "工作区干净")
     code, out, err = run_git_command("git branch")
     print("当前分支:", out)
+    show_diff()
 
 def menu():
     ensure_git_repo()
     while True:
         print("\n" + "="*50)
-        print("GitHub 同步工具 - ESP32_FAN1")
+        print("GitHub 顶尖程序员同步工具 - ESP32_FAN1")
         print("="*50)
         print("1 Push")
         print("2 Pull")
         print("3 Status")
         print("4 强制覆盖远程")
-        print("5 创建分支并可合并")
+        print("5 保存到新分支（可选合并）")
         print("6 Exit")
         choice = input("\n选择操作: ").strip()
         if choice == "1": push()
         elif choice == "2": pull()
         elif choice == "3": status()
         elif choice == "4": reset_remote()
-        elif choice == "5": create_branch_and_merge()
+        elif choice == "5": save_to_new_branch()
         elif choice == "6": break
         else: print("无效输入")
 
