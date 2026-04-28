@@ -120,6 +120,10 @@ page {
   background: #FFF3E0;
 }
 
+.action-btn.delete {
+  background: #FFEBEE;
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;

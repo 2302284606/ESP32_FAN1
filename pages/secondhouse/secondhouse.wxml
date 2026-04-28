@@ -1,0 +1,81 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">←</view>
+    <view class="header-title">二手房</view>
+    <view class="header-right">
+      <text class="share-icon">⋮</text>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <view class="city-select">{{currentCity}} ▾</view>
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="请输入小区或者商圈名" bindinput="searchInput" />
+    </view>
+    <view class="favorites-icon">☆</view>
+  </view>
+
+  <view class="function-bar">
+    <view class="function-item">
+      <view class="function-icon new">新</view>
+      <text class="function-text">新上房源</text>
+    </view>
+    <view class="function-item">
+      <view class="function-icon agent">👤</view>
+      <text class="function-text">找经纪人</text>
+    </view>
+    <view class="function-item">
+      <view class="function-icon list">📋</view>
+      <text class="function-text">贝壳榜单</text>
+    </view>
+    <view class="function-item">
+      <view class="function-icon calc">🧮</view>
+      <text class="function-text">房贷计算</text>
+    </view>
+    <view class="function-item">
+      <view class="function-icon all">📊</view>
+      <text class="function-text">全部房源</text>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view 
+      wx:for="{{filterTags}}" 
+      wx:key="index" 
+      class="filter-item {{item.active ? 'active' : ''}}"
+      bindtap="toggleFilter"
+      data-index="{{index}}"
+    >
+      {{item.name}} ▾
+    </view>
+  </view>
+
+  <view class="tags-bar">
+    <view class="tag active">全部</view>
+    <view class="tag">三室</view>
+    <view class="tag">普通住宅</view>
+    <view class="tag">7日新上</view>
+    <view class="tag">平面图</view>
+  </view>
+
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houseList}}" wx:key="_id" bindtap="viewDetail" data-id="{{_id}}">
+      <image class="house-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="house-info">
+        <text class="house-title">{{item.title}}</text>
+        <text class="house-location">{{item.location}}</text>
+        <view class="house-tags">
+          <text wx:for="{{item.tags}}" wx:key="index" class="house-tag">{{item}}</text>
+        </view>
+        <view class="house-bottom">
+          <view class="house-price">
+            <text class="price-num">{{item.price}}</text>
+            <text class="price-unit">{{item.unitPrice}}</text>
+          </view>
+          <text class="house-specs">{{item.specs}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

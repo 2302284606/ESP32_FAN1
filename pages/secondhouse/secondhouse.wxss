@@ -1,0 +1,250 @@
+page {
+  background: #f5f5f5;
+}
+
+.container {
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.back {
+  font-size: 40rpx;
+  color: #333;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-right {
+  width: 60rpx;
+}
+
+.share-icon {
+  font-size: 36rpx;
+  color: #999;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+.city-select {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 30rpx;
+  padding: 0 20rpx;
+  height: 60rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.favorites-icon {
+  font-size: 36rpx;
+  margin-left: 20rpx;
+  color: #999;
+}
+
+.function-bar {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.function-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.function-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+}
+
+.function-icon.new {
+  background: #FF6B6B;
+  color: #fff;
+}
+
+.function-icon.agent {
+  background: #4ECDC4;
+  color: #fff;
+}
+
+.function-icon.list {
+  background: #FFE66D;
+  color: #333;
+}
+
+.function-icon.calc {
+  background: #45B7D1;
+  color: #fff;
+}
+
+.function-icon.all {
+  background: #A855F7;
+  color: #fff;
+}
+
+.function-text {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.filter-bar {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.filter-item {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+}
+
+.filter-item.active {
+  color: #4A90D9;
+}
+
+.tags-bar {
+  display: flex;
+  background: #fff;
+  padding: 15rpx 30rpx;
+  gap: 15rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tag {
+  padding: 10rpx 20rpx;
+  background: #f5f5f5;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.tag.active {
+  background: #4A90D9;
+  color: #fff;
+}
+
+.house-list {
+  padding: 20rpx;
+}
+
+.house-item {
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.house-img {
+  width: 100%;
+  height: 360rpx;
+}
+
+.house-info {
+  padding: 20rpx;
+}
+
+.house-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.house-location {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+  display: block;
+}
+
+.house-tags {
+  display: flex;
+  gap: 10rpx;
+  margin-top: 15rpx;
+}
+
+.house-tag {
+  padding: 5rpx 12rpx;
+  background: #FFF3E0;
+  color: #E65100;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+.house-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.house-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-num {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FF6B6B;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+.house-specs {
+  font-size: 24rpx;
+  color: #999;
+}

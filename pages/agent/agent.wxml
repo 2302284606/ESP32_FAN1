@@ -5,19 +5,22 @@
     <view class="empty"></view>
   </view>
 
-  <view class="profile-section">
-    <view class="avatar-wrapper" bindtap="chooseAvatar">
-      <image class="avatar" src="{{agent.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20real%20estate%20agent%20portrait&image_size=square'}}"></image>
-      <view class="avatar-edit">编辑</view>
+  <view class="profile-section" bindtap="goLoginPage">
+    <view class="avatar-wrapper">
+      <image wx:if="{{isLoggedIn && agent.avatar}}" class="avatar" src="{{agent.avatar}}"></image>
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-icon">{{isLoggedIn ? (agent.name ? agent.name.charAt(0) : '👤') : '👤'}}</text>
+      </view>
     </view>
     <view class="profile-info">
-      <view class="profile-name">{{agent.name || '点击编辑姓名'}}</view>
-      <view class="profile-phone">{{agent.phone || '点击编辑电话'}}</view>
-      <view class="profile-company">{{agent.company || '点击编辑公司'}}</view>
+      <view class="profile-name">{{isLoggedIn ? (agent.name || '点击编辑姓名') : '点击注册/登录'}}</view>
+      <view wx:if="{{isLoggedIn && agent.formattedPhone}}" class="profile-phone">{{agent.formattedPhone}}</view>
+      <view wx:if="{{isLoggedIn && agent.company}}" class="profile-company">{{agent.company}}</view>
     </view>
+    <view wx:if="{{!isLoggedIn}}" class="login-arrow">›</view>
   </view>
 
-  <view class="stats-section">
+  <view wx:if="{{isLoggedIn}}" class="stats-section">
     <view class="stat-item">
       <view class="stat-value">128</view>
       <view class="stat-label">在售房源</view>
@@ -62,7 +65,7 @@
     </view>
   </view>
 
-  <view class="edit-section">
+  <view wx:if="{{isLoggedIn}}" class="edit-section">
     <view class="section-title">编辑资料</view>
     <view class="edit-form">
       <view class="edit-item">

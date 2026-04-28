@@ -1,10 +1,5 @@
 <view class="nav-bar">
   <view class="nav-title">创客地产</view>
-  <view class="nav-right">
-    <view class="nav-more">•••</view>
-    <view class="nav-minus">－</view>
-    <view class="nav-eye">⦿</view>
-  </view>
 </view>
 
 <view class="main-banner">
@@ -85,7 +80,7 @@
         <text class="house-title">{{item.title}}</text>
         <text class="house-price">{{item.price}}</text>
       </view>
-      <view class="house-delete" bindtap="deleteHouse" data-id="{{_id}}" catchtap>删除</view>
+      <view class="house-delete" bindtap="deleteHouse" data-id="{{_id}}">删除</view>
     </view>
   </view>
 </view>

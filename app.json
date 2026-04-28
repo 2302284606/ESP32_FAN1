@@ -1,13 +1,18 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/login/login",
     "pages/detail/detail",
     "pages/add/add",
     "pages/client/client",
     "pages/follow/follow",
     "pages/city/city",
     "pages/agent/agent",
-    "pages/estimate/estimate"
+    "pages/estimate/estimate",
+    "pages/secondhouse/secondhouse",
+    "pages/newhouse/newhouse",
+    "pages/renthouse/renthouse",
+    "pages/gallery/gallery"
   ],
   "window": {
     "navigationBarTitleText": "创客地产"

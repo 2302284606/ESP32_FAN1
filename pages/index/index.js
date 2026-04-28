@@ -4,10 +4,12 @@ Page({
     searchText: '',
     currentCity: '佛山',
     houses: [],
+    isLoggedIn: false,
+    userInfo: {},
     functionList: [
-      { icon: '🏠', name: '二手房', bgColor: '#4CAF50', url: '/pages/detail/detail' },
-      { icon: '🏢', name: '新房', bgColor: '#FF9800', url: '/pages/detail/detail' },
-      { icon: '🏠', name: '租房', bgColor: '#2196F3', url: '/pages/detail/detail' },
+      { icon: '🏠', name: '二手房', bgColor: '#4CAF50', url: '/pages/secondhouse/secondhouse' },
+      { icon: '🏢', name: '新房', bgColor: '#FF9800', url: '/pages/newhouse/newhouse' },
+      { icon: '🏠', name: '租房', bgColor: '#2196F3', url: '/pages/renthouse/renthouse' },
       { icon: '🛠️', name: '装修', bgColor: '#9C27B0', url: '/pages/detail/detail' },
       { icon: '🏬', name: '商铺办公', bgColor: '#F44336', url: '/pages/detail/detail' }
     ],
@@ -33,11 +35,30 @@ Page({
   },
 
   onLoad() {
-    this.getHouses()
+    setTimeout(() => {
+      this.initData()
+    }, 0)
   },
 
   onShow() {
+    setTimeout(() => {
+      this.checkLoginStatus()
+      this.getHouses()
+    }, 0)
+  },
+
+  initData() {
+    this.checkLoginStatus()
     this.getHouses()
+  },
+
+  checkLoginStatus() {
+    const userInfo = wx.getStorageSync('userInfo')
+    if (userInfo && userInfo.phone) {
+      this.setData({ isLoggedIn: true, userInfo })
+    } else {
+      this.setData({ isLoggedIn: false, userInfo: {} })
+    }
   },
 
   getHousesFromStorage() {
@@ -96,20 +117,85 @@ Page({
   },
 
   deleteHouse(e) {
-    const id = e.currentTarget.dataset.id
+    const dataset = e.currentTarget?.dataset || {}
+    const id = String(dataset.id ?? '')
+    
+    console.log('deleteHouse called, id:', id)
+    
+    const userInfo = wx.getStorageSync('userInfo')
+    if (!userInfo || !userInfo.phone) {
+      console.log('未登录，阻止删除')
+      wx.showToast({ title: '请先登录', icon: 'none' })
+      return
+    }
+    
+    const normalizedId = String(id).trim()
+    
+    console.log('normalizedId:', normalizedId)
+    
+    if (!normalizedId || normalizedId === 'undefined' || normalizedId === 'null') {
+      console.log('ID无效')
+      wx.showToast({ title: '房源ID无效', icon: 'none' })
+      return
+    }
+
     wx.showModal({
       title: '确认删除',
       content: '确定要删除这个房源吗？',
+      confirmColor: '#F44336',
       success: (res) => {
         if (res.confirm) {
-          let houses = this.getHousesFromStorage()
-          houses = houses.filter(h => h._id !== id)
-          this.saveHousesToStorage(houses)
-          this.setData({ houses })
-          wx.showToast({ title: '删除成功', icon: 'success' })
+          wx.showLoading({ title: '删除中...' })
+          
+          this.performDelete(normalizedId)
         }
+      },
+      fail: () => {
+        wx.showToast({ title: '操作取消', icon: 'none' })
       }
     })
+  },
+
+  async performDelete(normalizedId) {
+    try {
+      let houses = this.getHousesFromStorage()
+      
+      if (!Array.isArray(houses)) {
+        houses = []
+      }
+      
+      const initialLength = houses.length
+      console.log('删除前房源数量:', initialLength)
+      console.log('要删除的ID:', normalizedId)
+      
+      const filteredHouses = houses.filter((h) => {
+        if (!h || h._id === undefined || h._id === null) {
+          return true
+        }
+        const houseId = String(h._id).trim()
+        return houseId !== normalizedId
+      })
+      
+      console.log('删除后房源数量:', filteredHouses.length)
+      
+      if (filteredHouses.length === initialLength) {
+        wx.hideLoading()
+        wx.showToast({ title: '未找到该房源', icon: 'none' })
+        return
+      }
+      
+      this.saveHousesToStorage(filteredHouses)
+      
+      this.setData({ houses: filteredHouses }, () => {
+        wx.hideLoading()
+        wx.showToast({ title: '删除成功', icon: 'success' })
+        console.log('列表已更新')
+      })
+    } catch (error) {
+      wx.hideLoading()
+      console.error('删除房源失败:', error)
+      wx.showToast({ title: '删除失败，请重试', icon: 'none' })
+    }
   },
 
   chooseCity() {

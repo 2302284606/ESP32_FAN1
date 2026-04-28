@@ -18,15 +18,7 @@ page {
   font-weight: 600;
   color: #000;
 }
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 30rpx;
-}
-.nav-more, .nav-minus, .nav-eye {
-  font-size: 32rpx;
-  color: #333;
-}
+
 
 .main-banner {
   background: linear-gradient(135deg, #4A90D9 0%, #6BA3E0 100%);
@@ -286,6 +278,7 @@ page {
   padding: 8rpx 16rpx;
   border-radius: 15rpx;
   font-size: 22rpx;
+  z-index: 100;
 }
 
 .publish-button {

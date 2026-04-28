@@ -1,0 +1,68 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="nav-bar">
+    <view class="nav-title">热点</view>
+    <view class="nav-right">
+      <view class="nav-search" bindtap="search">🔍</view>
+      <view class="nav-user" bindtap="goUser">👤</view>
+    </view>
+  </view>
+
+  <view class="tab-section">
+    <view class="tab-item active">发现</view>
+    <view class="tab-item">好房</view>
+    <view class="tab-item">装修</view>
+  </view>
+
+  <view class="sub-tab">
+    <view class="sub-item active">为你推荐</view>
+    <view class="sub-item">市场行情</view>
+    <view class="sub-item">百科经验</view>
+  </view>
+
+  <view class="content-list">
+    <view class="content-card" wx:for="{{articles}}" wx:key="index" bindtap="viewArticle">
+      <image class="content-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="content-info">
+        <view class="content-title">{{item.title}}</view>
+        <view class="content-source">{{item.source}}</view>
+        <view class="content-read">{{item.read}}阅读</view>
+      </view>
+    </view>
+    <view class="content-card wide" wx:for="{{wideArticles}}" wx:key="index" bindtap="viewArticle">
+      <view class="wide-left">
+        <view class="wide-title">{{item.title}}</view>
+        <view class="wide-desc">{{item.desc}}</view>
+        <view class="wide-source">{{item.source}} · {{item.read}}阅读</view>
+      </view>
+      <image class="wide-img" src="{{item.img}}" mode="aspectFill"></image>
+    </view>
+    <view class="special-card" bindtap="viewSpecial">
+      <view class="special-badge">新手必读</view>
+      <view class="special-title">安家攻略</view>
+      <image class="special-img" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20real%20estate%20agent%20giving%20advice&image_size=square" mode="aspectFill"></image>
+    </view>
+  </view>
+</scroll-view>
+
+<view class="bottom-tab">
+  <view class="tab-item">
+    <view class="tab-icon">⌂</view>
+    <text class="tab-name">首页</text>
+  </view>
+  <view class="tab-item active">
+    <view class="tab-icon">🪐</view>
+    <text class="tab-name">看看</text>
+  </view>
+  <view class="tab-item">
+    <view class="tab-icon">▣</view>
+    <text class="tab-name">我家</text>
+  </view>
+  <view class="tab-item">
+    <view class="tab-icon">💬</view>
+    <text class="tab-name">消息</text>
+  </view>
+  <view class="tab-item">
+    <view class="tab-icon">😊</view>
+    <text class="tab-name">个人中心</text>
+  </view>
+</view>

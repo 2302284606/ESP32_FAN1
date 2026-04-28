@@ -19,8 +19,9 @@
         <view class="client-phone">{{item.phone || '暂无电话'}}</view>
       </view>
       <view class="client-actions">
-        <view class="action-btn call" bindtap="callClient" data-phone="{{item.phone}}">📞</view>
+        <view class="action-btn call" bindtap="callClient" data-phone="{{item.phone}}" data-id="{{_id}}">📞</view>
         <view class="action-btn follow" bindtap="goFollow" data-id="{{_id}}">📝</view>
+        <view class="action-btn delete" bindtap="deleteClient" data-id="{{_id}}">🗑️</view>
       </view>
     </view>
   </view>

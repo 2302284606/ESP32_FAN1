@@ -1,0 +1,79 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">登录</view>
+    <view class="empty"></view>
+  </view>
+
+  <view wx:if="{{!isLoggedIn}}" class="login-section">
+    <view class="logo-wrapper">
+      <view class="logo">🏠</view>
+      <view class="logo-text">创客地产</view>
+    </view>
+
+    <view class="login-tabs">
+      <view class="tab {{loginType === 'phone' ? 'active' : ''}}" bindtap="switchLoginType" data-type="phone">手机号登录</view>
+      <view class="tab {{loginType === 'account' ? 'active' : ''}}" bindtap="switchLoginType" data-type="account">账号密码登录</view>
+    </view>
+
+    <view class="login-form">
+      <view wx:if="{{loginType === 'phone'}}" class="form-item">
+        <view class="form-icon">📱</view>
+        <input class="form-input" placeholder="请输入手机号" maxlength="11" bindinput="phoneInput" value="{{phone}}" />
+      </view>
+      
+      <view wx:if="{{loginType === 'account'}}" class="form-item">
+        <view class="form-icon">👤</view>
+        <input class="form-input" placeholder="请输入账号" bindinput="accountInput" value="{{account}}" />
+      </view>
+      
+      <view class="form-item">
+        <view class="form-icon">🔑</view>
+        <input wx:if="{{loginType === 'phone'}}" class="form-input" placeholder="请输入验证码" maxlength="6" bindinput="codeInput" value="{{code}}" />
+        <input wx:if="{{loginType === 'account'}}" class="form-input" placeholder="请输入密码" password bindinput="passwordInput" value="{{password}}" />
+        <button wx:if="{{loginType === 'phone'}}" class="send-code-btn" bindtap="sendCode" disabled="{{isSendingCode}}">
+          {{isSendingCode ? codeCountdown + 's' : '获取验证码'}}
+        </button>
+      </view>
+
+      <button class="login-btn" bindtap="{{loginType === 'phone' ? 'loginWithPhone' : 'loginWithAccount'}}">登录</button>
+    </view>
+
+    <view class="divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">其他登录方式</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <view class="other-login">
+      <button class="wechat-login-btn" open-type="getPhoneNumber" bindgetphonenumber="quickLoginWithPhone">
+        <text class="wechat-icon">💬</text>
+        <text>微信手机号快捷登录</text>
+      </button>
+      
+      <button class="wechat-login-btn" bindtap="loginWithWechat">
+        <text class="wechat-icon">💬</text>
+        <text>微信账号登录</text>
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="logged-section">
+    <view class="user-card">
+      <image class="user-avatar" src="{{userInfo.avatar || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20user%20avatar%20portrait&image_size=square'}}"></image>
+      <view class="user-info">
+        <view class="user-name">{{userInfo.name || '点击编辑姓名'}}</view>
+        <view class="user-phone">{{userInfo.phone}}</view>
+      </view>
+    </view>
+
+    <view class="login-info">
+      <view class="info-item">
+        <text class="info-label">登录时间</text>
+        <text class="info-value">{{userInfo.loginTime ? userInfo.loginTime.slice(0, 19).replace('T', ' ') : '-'}}</text>
+      </view>
+    </view>
+
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</scroll-view>

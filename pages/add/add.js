@@ -149,8 +149,8 @@ Page({
       wx.hideLoading()
       
       const houses = this.getHousesFromStorage()
-      const newHouse = {
-        _id: Date.now().toString(),
+      const houseData = {
+        _id: this.data.isEdit ? this.data.id : Date.now().toString(),
         title: this.data.title,
         price: this.data.price,
         area: this.data.area,
@@ -165,10 +165,19 @@ Page({
         createTime: new Date().toLocaleString()
       }
 
-      houses.unshift(newHouse)
+      if (this.data.isEdit) {
+        const index = houses.findIndex(h => h._id === this.data.id)
+        if (index > -1) {
+          houses[index] = houseData
+        }
+      } else {
+        houses.unshift(houseData)
+      }
+
       this.saveHousesToStorage(houses)
 
-      wx.showToast({ title: '发布成功', icon: 'success' })
+      const toastTitle = this.data.isEdit ? '修改成功' : '发布成功'
+      wx.showToast({ title: toastTitle, icon: 'success' })
       
       setTimeout(() => {
         wx.navigateBack()

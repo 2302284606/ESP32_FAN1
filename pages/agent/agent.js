@@ -1,5 +1,6 @@
 Page({
   data: {
+    isLoggedIn: false,
     agent: {
       name: '',
       phone: '',
@@ -10,17 +11,48 @@ Page({
   },
 
   onLoad() {
-    this.loadAgentData()
+    this.checkLoginStatus()
   },
 
-  loadAgentData() {
-    const mockAgent = {
-      name: '张经理',
-      phone: '13800138000',
-      company: '创客地产',
-      desc: '从事房地产行业5年，专业负责佛山地区二手房买卖、租赁业务，熟悉各大楼盘，为您提供优质服务。'
+  onShow() {
+    this.checkLoginStatus()
+  },
+
+  checkLoginStatus() {
+    const userInfo = wx.getStorageSync('userInfo')
+    if (userInfo && userInfo.phone) {
+      this.setData({ isLoggedIn: true })
+      this.loadAgentData(userInfo)
+    } else {
+      this.setData({ isLoggedIn: false, agent: {} })
     }
-    this.setData({ agent: mockAgent })
+  },
+
+  formatPhone(phone) {
+    if (!phone || phone.length !== 11) {
+      return phone
+    }
+    return phone.slice(0, 3) + '****' + phone.slice(-4)
+  },
+
+  loadAgentData(userInfo) {
+    const savedAgent = wx.getStorageSync('agentInfo')
+    const phone = savedAgent.phone || userInfo.phone || ''
+    const agent = {
+      name: savedAgent.name || userInfo.name || '',
+      phone: phone,
+      formattedPhone: this.formatPhone(phone),
+      company: savedAgent.company || userInfo.company || '',
+      desc: savedAgent.desc || userInfo.desc || '',
+      avatar: savedAgent.avatar || userInfo.avatar || ''
+    }
+    this.setData({ agent })
+  },
+
+  goLogin() {
+    wx.navigateTo({
+      url: '/pages/login/login'
+    })
   },
 
   input(e) {
@@ -31,7 +63,20 @@ Page({
   },
 
   chooseAvatar() {
-    wx.showToast({ title: '选择头像', icon: 'none' })
+    wx.chooseImage({
+      count: 1,
+      sizeType: ['compressed'],
+      sourceType: ['album', 'camera'],
+      success: (res) => {
+        const tempFilePath = res.tempFilePaths[0]
+        this.setData({
+          'agent.avatar': tempFilePath
+        })
+      },
+      fail: () => {
+        wx.showToast({ title: '选择图片失败', icon: 'none' })
+      }
+    })
   },
 
   goBack() {
@@ -39,14 +84,26 @@ Page({
   },
 
   goMyHouses() {
+    if (!this.data.isLoggedIn) {
+      this.goLogin()
+      return
+    }
     wx.showToast({ title: '我的房源', icon: 'none' })
   },
 
   goClients() {
+    if (!this.data.isLoggedIn) {
+      this.goLogin()
+      return
+    }
     wx.navigateTo({ url: '/pages/client/client' })
   },
 
   goFollow() {
+    if (!this.data.isLoggedIn) {
+      this.goLogin()
+      return
+    }
     wx.navigateTo({ url: '/pages/follow/follow' })
   },
 
@@ -74,8 +131,26 @@ Page({
     wx.showLoading({ title: '保存中...' })
 
     setTimeout(() => {
+      wx.setStorageSync('agentInfo', agent)
+      
+      const userInfo = wx.getStorageSync('userInfo')
+      if (userInfo) {
+        userInfo.name = agent.name
+        userInfo.phone = agent.phone
+        userInfo.company = agent.company
+        userInfo.desc = agent.desc
+        userInfo.avatar = agent.avatar
+        wx.setStorageSync('userInfo', userInfo)
+      }
+
       wx.hideLoading()
       wx.showToast({ title: '保存成功', icon: 'success' })
     }, 500)
+  },
+
+  goLoginPage() {
+    wx.navigateTo({
+      url: '/pages/login/login'
+    })
   }
 })

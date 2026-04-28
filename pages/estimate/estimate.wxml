@@ -1,39 +1,245 @@
-<view class="container"> 
-   <view class="header"> 
-     <text class="title">填写房屋信息</text> 
-   </view> 
- 
-   <view class="form-group"> 
-     <view class="form-item" bindtap="selectCity"> 
-       <view class="label"><text class="required">*</text>城市</view> 
-       <view class="value">{{currentCity}} <text class="arrow">></text></view> 
-     </view> 
-     <view class="form-item"> 
-       <view class="label"><text class="required">*</text>小区</view> 
-       <input class="input" value="{{community}}" bindinput="onCommunityInput" placeholder="请输入小区名称" placeholder-class="placeholder" /> 
-     </view> 
-     <view class="form-item"> 
-       <view class="label"><text class="required">*</text>房屋面积</view> 
-       <view class="input-wrap"> 
-         <input class="input" value="{{area}}" type="digit" bindinput="onAreaInput" placeholder="请输入面积" /> 
-         <text class="unit">m²</text> 
-       </view> 
-     </view> 
-   </view> 
- 
-   <view class="section"> 
-     <view class="section-title">装修类型 (选项)</view> 
-     <view class="grid"> 
-       <view wx:for="{{decorationTypes}}" wx:key="index" 
-             class="grid-item {{selectedDeco == item ? 'active' : ''}}" 
-             bindtap="selectDeco" data-val="{{item}}">{{item}}</view> 
-     </view> 
-   </view> 
- 
-   <view class="footer-btn"> 
-     <button class="submit-btn" bindtap="submitForm"> 
-       <view class="main-text">查看估价结果</view> 
-       <view class="sub-text">已为 2000万+ 人服务</view> 
-     </button> 
-   </view> 
- </view>
+<view class="container">
+  <view class="brand-section">
+    <view class="brand-header">
+      <view class="brand-logo">
+        <text class="logo-text">sd°圣都整装</text>
+        <text class="brand-tag">贝壳直签家装品牌</text>
+      </view>
+    </view>
+    <view class="brand-stats">
+      <view class="stat-item">
+        <text class="stat-value">2000万+</text>
+        <text class="stat-label">服务业主</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">98%</text>
+        <text class="stat-label">好评率</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">100+</text>
+        <text class="stat-label">覆盖城市</text>
+      </view>
+    </view>
+    <view class="brand-title">为您提供透明报价</view>
+    <view class="brand-desc">已有 <text class="highlight">12,847</text> 位业主获取报价</view>
+    <view class="brand-bg-circle"></view>
+    <view class="brand-bg-arc"></view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-header">
+      <text class="form-title">填写房屋信息</text>
+    </view>
+
+    <view class="form-item">
+      <view class="label-wrap">
+        <text class="required">*</text>
+        <text class="label">所在城市</text>
+      </view>
+      <view class="value-wrap" bindtap="selectCity">
+        <text class="value-text">{{selectedCity || '请选择城市'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label-wrap">
+        <text class="required">*</text>
+        <text class="label">小区名称</text>
+      </view>
+      <input class="text-input" value="{{community}}" bindinput="onCommunityInput" placeholder="请输入小区名称" placeholder-class="placeholder" />
+    </view>
+
+    <view class="form-item">
+      <view class="label-wrap">
+        <text class="required">*</text>
+        <text class="label">房屋面积</text>
+      </view>
+      <view class="input-wrap">
+        <input class="area-input" value="{{area}}" type="digit" bindinput="onAreaInput" placeholder="请输入" placeholder-class="placeholder" />
+        <text class="unit">m²</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label-wrap">
+        <text class="required">*</text>
+        <text class="label">我家户型</text>
+      </view>
+      <view class="value-wrap" bindtap="selectHouseType">
+        <text class="value-text">{{selectedHouseType || '请选择户型'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="form-item decoration-row">
+      <view class="label-wrap">
+        <text class="label">装修风格</text>
+      </view>
+      <view class="style-options">
+        <view wx:for="{{decorationStyles}}" wx:key="index" 
+              class="style-item {{selectedStyle == item ? 'active' : ''}}"
+              bindtap="selectStyle" data-val="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label-wrap">
+        <text class="label">预算范围</text>
+      </view>
+      <view class="value-wrap" bindtap="selectBudget">
+        <text class="value-text">{{selectedBudget || '请选择预算'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="promotion-section">
+    <view class="promotion-card">
+      <view class="promotion-icon">🎁</view>
+      <view class="promotion-content">
+        <view class="promotion-title">限时优惠</view>
+        <view class="promotion-desc">本月签约立减5000元装修基金</view>
+      </view>
+      <view class="promotion-tag">限时</view>
+    </view>
+  </view>
+
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitForm">
+      <text class="btn-text">1秒免费获取报价</text>
+      <text class="btn-sub">已有12,847位业主获取报价</text>
+    </button>
+    <view class="submit-tips">
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">免费上门量房</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">3套设计方案</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">透明报价无增项</text>
+      </view>
+    </view>
+    <view class="submit-privacy">
+      <text class="privacy-text">提交即表示同意</text>
+      <text class="privacy-link">《服务协议》</text>
+      <text class="privacy-text">和</text>
+      <text class="privacy-link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="divider">
+    <view class="divider-line"></view>
+    <text class="divider-text">将获得这样的报价单</text>
+    <view class="divider-line"></view>
+  </view>
+
+  <view class="features-section">
+    <view class="feature-card">
+      <view class="feature-icon-wrap price-icon">
+        <view class="feature-icon-inner">💰</view>
+      </view>
+      <view class="feature-info">
+        <view class="feature-title">总价预估</view>
+        <view class="feature-desc">基于圣都真实用户大数据专业计算，精准预估装修总费用</view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card">
+      <view class="feature-icon-wrap material-icon">
+        <view class="feature-icon-inner">📋</view>
+      </view>
+      <view class="feature-info">
+        <view class="feature-title">材料明细</view>
+        <view class="feature-desc">主材辅材、施工配置等详细清单，品牌型号清晰可见</view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card">
+      <view class="feature-icon-wrap service-icon">
+        <view class="feature-icon-inner">📝</view>
+      </view>
+      <view class="feature-info">
+        <view class="feature-title">服务内容</view>
+        <view class="feature-desc">工程监管、售后质保等服务类目，全程无忧保障</view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{modalTitle}}</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <scroll-view scroll-y class="modal-body">
+        <view wx:for="{{modalOptions}}" wx:key="index" 
+              class="modal-item {{getSelectedValue() == item ? 'active' : ''}}"
+              bindtap="confirmModal" data-val="{{item}}">
+          {{item}}
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="result-modal" wx:if="{{showResult}}">
+    <view class="result-overlay" bindtap="closeResult"></view>
+    <view class="result-content">
+      <view class="result-header">
+        <text class="result-title">报价计算完成</text>
+        <text class="result-close" bindtap="closeResult">×</text>
+      </view>
+      <view class="result-body">
+        <view class="result-summary">
+          <view class="summary-item">
+            <text class="summary-label">房屋信息</text>
+            <text class="summary-value">{{selectedCity}} {{community}}</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-label">面积/户型</text>
+            <text class="summary-value">{{area}}m² / {{selectedHouseType}}</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-label">装修风格</text>
+            <text class="summary-value">{{selectedStyle || '未选择'}}</text>
+          </view>
+        </view>
+        <view class="price-display">
+          <text class="price-label">预估总价</text>
+          <view class="price-amount">
+            <text class="price-unit">¥</text>
+            <text class="price-number">{{formatPrice(calculatedPrice)}}</text>
+          </view>
+          <text class="price-note">价格仅供参考，实际报价以量房为准</text>
+        </view>
+        <view class="price-breakdown">
+          <view class="breakdown-title">费用明细</view>
+          <view class="breakdown-list">
+            <view class="breakdown-item" wx:for="{{priceItems}}" wx:key="index">
+              <view class="breakdown-info">
+                <text class="breakdown-name">{{item.name}}</text>
+                <text class="breakdown-desc">{{item.desc}}</text>
+              </view>
+              <text class="breakdown-price">{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="result-footer">
+        <button class="result-btn-secondary" bindtap="closeResult">重新计算</button>
+        <button class="result-btn-primary" bindtap="contactConsultant">联系顾问</button>
+      </view>
+    </view>
+  </view>
+</view>

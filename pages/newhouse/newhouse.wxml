@@ -1,0 +1,131 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">←</view>
+    <view class="header-title">新房</view>
+    <view class="header-right">
+      <text class="share-icon">⋮</text>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <view class="city-select">{{currentCity}} ▾</view>
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="请输入楼盘名或区域" bindinput="searchInput" />
+    </view>
+    <view class="more-icon">♡</view>
+  </view>
+
+  <view class="stats-bar">
+    <view class="stat-item" wx:for="{{stats}}" wx:key="index">
+      <view class="stat-num">{{item.num}}</view>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="sub-function-bar">
+    <view class="sub-function-item">
+      <text class="sub-function-icon">🏗️</text>
+      <text class="sub-function-text">土拍地块</text>
+    </view>
+    <view class="sub-function-item">
+      <text class="sub-function-icon">📊</text>
+      <text class="sub-function-text">板块找房</text>
+    </view>
+    <view class="sub-function-item">
+      <text class="sub-function-icon">🔍</text>
+      <text class="sub-function-text">找现房</text>
+    </view>
+    <view class="sub-function-item">
+      <text class="sub-function-icon">🏠</text>
+      <text class="sub-function-text">小户型</text>
+    </view>
+    <view class="sub-function-item">
+      <text class="sub-function-icon">📈</text>
+      <text class="sub-function-text">排行榜</text>
+    </view>
+  </view>
+
+  <view class="tabs-bar">
+    <view class="tab active">
+      <text class="tab-icon">🔥</text>
+      <text class="tab-text">销量榜</text>
+      <text class="tab-badge">全城热卖</text>
+    </view>
+    <view class="tab">
+      <text class="tab-icon">⭐</text>
+      <text class="tab-text">人气榜</text>
+    </view>
+    <view class="tab">
+      <text class="tab-icon">❤️</text>
+      <text class="tab-text">关注榜</text>
+    </view>
+    <view class="tab">
+      <text class="tab-icon">🔥</text>
+      <text class="tab-text">热搜榜</text>
+    </view>
+    <view class="tab">
+      <text class="tab-text">品</text>
+    </view>
+    <view class="tab">
+      <text class="tab-text">小区</text>
+    </view>
+  </view>
+
+  <view class="hot-section">
+    <view class="section-header">
+      <text class="section-title">近30天热销</text>
+      <text class="section-subtitle">4月28日数据</text>
+      <text class="section-more" bindtap="viewAllHot">查看全部 ›</text>
+    </view>
+    <scroll-view class="hot-list" scroll-x="true">
+      <view class="hot-item" wx:for="{{hotList}}" wx:key="index" bindtap="viewHotDetail" data-index="{{index}}">
+        <view class="hot-rank" style="background: {{index < 3 ? '#FF6B6B' : '#999'}}">{{index + 1}}</view>
+        <image class="hot-img" src="{{item.img}}" mode="aspectFill"></image>
+        <text class="hot-name">{{item.name}}</text>
+        <text class="hot-district">{{item.district}}</text>
+        <text class="hot-price">{{item.price}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="filter-item">区域 ▾</view>
+    <view class="filter-item">价格 ▾</view>
+    <view class="filter-item">户型 ▾</view>
+    <view class="filter-item">筛选 ▾</view>
+    <view class="filter-item">排序 ▾</view>
+  </view>
+
+  <view class="tags-bar">
+    <view class="tag">住宅</view>
+    <view class="tag">在售</view>
+    <view class="tag">地铁沿线</view>
+    <view class="tag">近期开盘</view>
+    <view class="tag">小户型</view>
+  </view>
+
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houseList}}" wx:key="_id" bindtap="viewDetail" data-id="{{_id}}">
+      <image class="house-img" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="house-info">
+        <view class="house-header">
+          <text class="house-tag">{{item.tags[0]}}</text>
+          <text class="house-title">{{item.title}}</text>
+          <text class="house-type">住宅</text>
+        </view>
+        <text class="house-district">{{item.district}}</text>
+        <text class="house-specs">{{item.specs}}</text>
+        <view class="house-labels">
+          <view class="label-item" wx:for="{{item.labels}}" wx:key="index">
+            <text class="label-dot">●</text>
+            <text class="label-text">{{item}}</text>
+          </view>
+        </view>
+        <view class="house-bottom">
+          <text class="house-price">{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
