@@ -117,24 +117,24 @@ Page({
   },
 
   deleteHouse(e) {
-    const dataset = e.currentTarget?.dataset || {}
-    const id = String(dataset.id ?? '')
+    const id = e.currentTarget.dataset.id
     
-    console.log('deleteHouse called, id:', id)
+    if (!id) {
+      console.error('ID无效', e)
+      wx.showToast({ title: '房源ID无效', icon: 'none' })
+      return
+    }
     
     const userInfo = wx.getStorageSync('userInfo')
     if (!userInfo || !userInfo.phone) {
-      console.log('未登录，阻止删除')
       wx.showToast({ title: '请先登录', icon: 'none' })
       return
     }
     
     const normalizedId = String(id).trim()
     
-    console.log('normalizedId:', normalizedId)
-    
     if (!normalizedId || normalizedId === 'undefined' || normalizedId === 'null') {
-      console.log('ID无效')
+      console.error('ID无效', id)
       wx.showToast({ title: '房源ID无效', icon: 'none' })
       return
     }
@@ -147,7 +147,7 @@ Page({
         if (res.confirm) {
           wx.showLoading({ title: '删除中...' })
           
-          this.performDelete(normalizedId)
+          this.doDelete(normalizedId)
         }
       },
       fail: () => {
@@ -156,46 +156,29 @@ Page({
     })
   },
 
-  async performDelete(normalizedId) {
-    try {
-      let houses = this.getHousesFromStorage()
-      
-      if (!Array.isArray(houses)) {
-        houses = []
-      }
-      
-      const initialLength = houses.length
-      console.log('删除前房源数量:', initialLength)
-      console.log('要删除的ID:', normalizedId)
-      
-      const filteredHouses = houses.filter((h) => {
-        if (!h || h._id === undefined || h._id === null) {
-          return true
-        }
-        const houseId = String(h._id).trim()
-        return houseId !== normalizedId
-      })
-      
-      console.log('删除后房源数量:', filteredHouses.length)
-      
-      if (filteredHouses.length === initialLength) {
-        wx.hideLoading()
-        wx.showToast({ title: '未找到该房源', icon: 'none' })
-        return
-      }
-      
-      this.saveHousesToStorage(filteredHouses)
-      
-      this.setData({ houses: filteredHouses }, () => {
-        wx.hideLoading()
-        wx.showToast({ title: '删除成功', icon: 'success' })
-        console.log('列表已更新')
-      })
-    } catch (error) {
+  doDelete(id) {
+    let houses = this.getHousesFromStorage()
+    
+    if (!Array.isArray(houses) || houses.length === 0) {
       wx.hideLoading()
-      console.error('删除房源失败:', error)
-      wx.showToast({ title: '删除失败，请重试', icon: 'none' })
+      wx.showToast({ title: '房源列表为空', icon: 'none' })
+      return
     }
+    
+    const filteredHouses = houses.filter(h => String(h._id).trim() !== String(id).trim())
+    
+    if (filteredHouses.length === houses.length) {
+      wx.hideLoading()
+      wx.showToast({ title: '未找到该房源', icon: 'none' })
+      return
+    }
+    
+    wx.setStorageSync('houses', JSON.stringify(filteredHouses))
+    
+    this.setData({ houses: filteredHouses }, () => {
+      wx.hideLoading()
+      wx.showToast({ title: '删除成功', icon: 'success' })
+    })
   },
 
   chooseCity() {
