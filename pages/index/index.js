@@ -43,7 +43,7 @@ Page({
   onShow() {
     setTimeout(() => {
       this.checkLoginStatus()
-      this.getHouses()
+      this.loadHousesFromStorage()
     }, 0)
   },
 
@@ -72,6 +72,11 @@ Page({
 
   saveHousesToStorage(houses) {
     wx.setStorageSync('houses', JSON.stringify(houses))
+  },
+
+  loadHousesFromStorage() {
+    const houses = this.getHousesFromStorage()
+    this.setData({ houses: houses })
   },
 
   getHouses() {
