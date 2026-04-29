@@ -8,6 +8,7 @@
     "pages/follow/follow",
     "pages/city/city",
     "pages/agent/agent",
+    "pages/agent/edit",
     "pages/estimate/estimate",
     "pages/secondhouse/secondhouse",
     "pages/newhouse/newhouse",

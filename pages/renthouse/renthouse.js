@@ -18,13 +18,26 @@ Page({
   },
 
   onLoad() {
+    console.log('[RentHouse] onLoad 开始执行')
     setTimeout(() => {
-      this.initData()
+      try {
+        this.initData()
+        console.log('[RentHouse] onLoad 执行完成', this.data)
+      } catch (e) {
+        console.error('[RentHouse] onLoad 执行失败:', e)
+        wx.showToast({
+          title: '页面加载失败，请重试',
+          icon: 'none',
+          duration: 3000
+        })
+      }
     }, 0)
   },
 
   initData() {
+    console.log('[RentHouse] initData 开始执行')
     this.loadHouses()
+    console.log('[RentHouse] initData 执行完成')
   },
 
   loadHouses() {

@@ -4,8 +4,31 @@ Page({
   },
 
   onLoad(options) {
-    const id = options.id
-    this.loadHouseDetail(id)
+    console.log('[Detail] onLoad 开始执行', options)
+    try {
+      this.id = options.id || ''
+      this.loadHouseDetail(this.id)
+      console.log('[Detail] onLoad 执行完成', this.data)
+    } catch (e) {
+      console.error('[Detail] onLoad 执行失败:', e)
+      wx.showToast({
+        title: '页面加载失败，请重试',
+        icon: 'none',
+        duration: 3000
+      })
+    }
+  },
+
+  onShow() {
+    console.log('[Detail] onShow 开始执行')
+    try {
+      if (this.id) {
+        this.loadHouseDetail(this.id)
+      }
+      console.log('[Detail] onShow 执行完成')
+    } catch (e) {
+      console.error('[Detail] onShow 执行失败:', e)
+    }
   },
 
   loadHouseDetail(id) {
@@ -29,7 +52,10 @@ Page({
     }
 
     if (!house.images || house.images.length === 0) {
-      house.images = ['https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20house%20exterior%20real%20estate&image_size=square']
+      house.images = []
+      house.hasNoImages = true
+    } else {
+      house.hasNoImages = false
     }
 
     if (!house.area) {
@@ -39,6 +65,15 @@ Page({
     this.setData({
       house: house
     })
+  },
+
+  onImageError(e) {
+    const index = e.currentTarget.dataset.index
+    const house = { ...this.data.house }
+    if (house.images && house.images[index]) {
+      house.images[index] = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=image%20not%20available%20placeholder&image_size=square'
+      this.setData({ house })
+    }
   },
 
   getHousesFromStorage() {
@@ -173,5 +208,33 @@ Page({
     wx.navigateTo({
       url: '/pages/add/add?id=' + this.data.house._id
     })
+  },
+
+  editAgent(e) {
+    console.log('[Detail] editAgent 开始执行')
+    try {
+      const house = this.data.house || {}
+      const agent = house.agent || { name: '', phone: '' }
+      const agentId = e.currentTarget.dataset.id || agent._id || house._id || ''
+      const houseId = house._id || ''
+
+      if (!houseId) {
+        wx.showToast({ title: '房源ID无效', icon: 'none' })
+        return
+      }
+
+      if (!agentId) {
+        wx.showToast({ title: '经纪人ID无效', icon: 'none' })
+        return
+      }
+
+      console.log('[Detail] 跳转到经纪人编辑页面', { agentId, houseId })
+      wx.navigateTo({
+        url: `/pages/agent/edit?agentId=${agentId}&houseId=${houseId}`
+      })
+    } catch (e) {
+      console.error('[Detail] editAgent 执行失败:', e)
+      wx.showToast({ title: '操作失败，请重试', icon: 'none' })
+    }
   }
 })

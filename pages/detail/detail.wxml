@@ -1,10 +1,14 @@
 <scroll-view class="container" scroll-y="true">
   <!-- 图片轮播 -->
-  <swiper autoplay indicator-dots>
+  <swiper wx:if="{{house.images && house.images.length > 0}}" autoplay indicator-dots>
     <swiper-item wx:for="{{house.images}}" wx:key="index">
-      <image src="{{item}}" style="width:100%;height:400rpx" mode="aspectFill"/>
+      <image src="{{item}}" style="width:100%;height:400rpx" mode="aspectFill" data-index="{{index}}" binderror="onImageError"/>
     </swiper-item>
   </swiper>
+  <view wx:else class="no-image">
+    <text class="no-image-icon">📷</text>
+    <text class="no-image-text">暂无图片显示</text>
+  </view>
 
   <!-- 基本信息 -->
   <view class="info-section">
@@ -44,7 +48,7 @@
   <!-- 中介信息 -->
   <view class="agent-section">
     <view class="section-title">经纪人信息</view>
-    <view class="agent-info">
+    <view class="agent-info" bindtap="editAgent" data-id="{{house.agent._id || house._id}}">
       <image src="{{house.agent.avatar}}" class="agent-avatar"/>
       <view class="agent-details">
         <view class="agent-name">{{house.agent.name}}</view>
@@ -54,6 +58,7 @@
         <button class="call-btn" bindtap="callAgent">电话咨询</button>
         <button class="edit-btn" bindtap="editHouse">编辑房源</button>
       </view>
+      <view class="agent-edit-icon">›</view>
     </view>
   </view>
 

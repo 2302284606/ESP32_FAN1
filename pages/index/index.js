@@ -35,21 +35,40 @@ Page({
   },
 
   onLoad() {
+    console.log('[Index] onLoad 开始执行')
     setTimeout(() => {
-      this.initData()
+      try {
+        this.initData()
+        console.log('[Index] onLoad 执行完成', this.data)
+      } catch (e) {
+        console.error('[Index] onLoad 执行失败:', e)
+        wx.showToast({
+          title: '页面加载失败，请重试',
+          icon: 'none',
+          duration: 3000
+        })
+      }
     }, 0)
   },
 
   onShow() {
+    console.log('[Index] onShow 开始执行')
     setTimeout(() => {
-      this.checkLoginStatus()
-      this.loadHousesFromStorage()
+      try {
+        this.checkLoginStatus()
+        this.loadHousesFromStorage()
+        console.log('[Index] onShow 执行完成')
+      } catch (e) {
+        console.error('[Index] onShow 执行失败:', e)
+      }
     }, 0)
   },
 
   initData() {
+    console.log('[Index] initData 开始执行')
     this.checkLoginStatus()
     this.getHouses()
+    console.log('[Index] initData 执行完成')
   },
 
   checkLoginStatus() {

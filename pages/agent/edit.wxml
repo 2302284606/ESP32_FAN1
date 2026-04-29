@@ -1,0 +1,39 @@
+<scroll-view class="container" scroll-y="true">
+  <view class="header">
+    <view class="back" bindtap="goBack">返回</view>
+    <view class="title">编辑经纪人信息</view>
+    <view class="empty"></view>
+  </view>
+
+  <view class="edit-section">
+    <view class="avatar-item">
+      <view class="edit-label">头像</view>
+      <view class="avatar-upload" bindtap="chooseAvatar">
+        <image wx:if="{{agent.avatar}}" class="avatar" src="{{agent.avatar}}"></image>
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-icon">📷</text>
+        </view>
+        <view class="upload-text">点击更换</view>
+      </view>
+    </view>
+
+    <view class="edit-item">
+      <view class="edit-label">姓名 *</view>
+      <input class="edit-input" placeholder="请输入姓名" bindinput="input" data-key="name" value="{{agent.name}}" />
+    </view>
+
+    <view class="edit-item">
+      <view class="edit-label">电话 *</view>
+      <input class="edit-input" placeholder="请输入电话" bindinput="input" data-key="phone" value="{{agent.phone}}" type="number" />
+    </view>
+
+    <view class="edit-item">
+      <view class="edit-label">公司</view>
+      <input class="edit-input" placeholder="请输入公司名称" bindinput="input" data-key="company" value="{{agent.company}}" />
+    </view>
+  </view>
+
+  <view class="submit-btn-wrap">
+    <button class="submit-btn" bindtap="submit">保存修改</button>
+  </view>
+</scroll-view>
